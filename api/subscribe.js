@@ -80,6 +80,23 @@ export default async function handler(req, res) {
   const ua = String(req.headers['user-agent'] || '');
   const name = String(body.name || '').trim().slice(0, 150);
   const email = String(body.email_address || body.email || '').trim().slice(0, 200);
+  // Optional firm name from the case study signup form (2026-12-01). It rides in the
+  // diagnostics column, so the "|" separator and line breaks are taken out.
+  const firm = String(body.firm || '').replace(/\s*[|\r\n]+\s*/g, ' ').trim().slice(0, 150);
+
+  // Which form this came from. The Origin header only carries the host, so
+  // without this a homepage submission and a /setup submission are identical in
+  // the sheet. Each form ships a hidden src value.
+  // The most informative value is the absence of one: src=none means the caller
+  // never rendered either page and posted straight at the API, which is exactly
+  // what the August bot did.
+  const src = String(body.src || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 24);
+
+  // Where the browser goes next. Case study signups (src starting "casestudy") land
+  // on the case study video page; every other form keeps the starter guide PDF.
+  const isCaseStudy = src.toLowerCase().startsWith('casestudy');
+  const nextOk = isCaseStudy ? '/casestudy/watch/' : '/starter-guide.pdf';
+  const nextBadEmail = isCaseStudy ? '/casestudy/#register' : '/starter-guide.pdf';
 
   const flags = [];
 
@@ -102,7 +119,7 @@ export default async function handler(req, res) {
   const validEmail = /.+@.+\..+/.test(email);
   if (!validEmail) {
     console.log(JSON.stringify({ type: 'lead_discarded', at: new Date().toISOString(), reason: 'unusable email', ip, ua }));
-    res.writeHead(302, { Location: '/starter-guide.pdf' });
+    res.writeHead(302, { Location: nextBadEmail });
     res.end();
     return;
   }
@@ -126,16 +143,10 @@ export default async function handler(req, res) {
 
   // Provenance goes in its own column so it stays sortable and never has to be
   // untangled from the name. Long values are trimmed to keep the cell readable.
-  // Which form this came from. The Origin header only carries the host, so
-  // without this a homepage submission and a /setup submission are identical in
-  // the sheet. Each form ships a hidden src value.
-  // The most informative value is the absence of one: src=none means the caller
-  // never rendered either page and posted straight at the API, which is exactly
-  // what the August bot did.
-  const src = String(body.src || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 24);
-
+  // (src is worked out near the top of the handler, see above.)
   const diagnostics = [
     `src=${src || 'none'}`,
+    ...(firm ? [`firm=${firm}`] : []),
     `ip=${ip || 'none'}`,
     `ua=${ua ? ua.slice(0, 120) : 'none'}`,
     `origin=${origin ? origin.slice(0, 80) : 'none'}`,
@@ -144,6 +155,6 @@ export default async function handler(req, res) {
 
   await recordToGForm(recordedName, email, diagnostics);
 
-  res.writeHead(302, { Location: '/starter-guide.pdf' });
+  res.writeHead(302, { Location: nextOk });
   res.end();
 }
