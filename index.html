@@ -3,23 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- build offer-v26 2026-10-20 -->
-<title>Claude for engineering and construction firms with 5 to 50 people</title>
-<meta name="description" content="One 60 minute video call: I install Claude Code on your computer, connect the apps you already use, and show you how to use it. For owners of engineering and construction firms with 5 to 50 people, from a licensed Professional Engineer.">
-<meta property="og:title" content="Claude for engineering and construction firms with 5 to 50 people">
-<meta property="og:description" content="For engineering and construction firms with 5 to 50 people. One 60 minute video call: I install Claude Code on your computer, connect the apps you already use, and show you how to use it.">
+<!-- build live-dec9-v1 2026-12-08. The page this replaced is saved at /archive/2026-12-08/ and still serves at /home -->
+<title>Free live case study and Q&amp;A: 30 hours saved per project with automation and AI tools</title>
+<meta name="description" content="Wednesday, December 9, 2026 at 4:00 PM Pacific, 7:00 PM Eastern. I show how I saved 30 hours per project, 180 hours a year per employee, with automation and AI tools. Free. Everyone who signs up gets the recording.">
+<meta property="og:title" content="Free live case study and Q&amp;A: how I saved 30 hours per project with automation and AI tools">
+<meta property="og:description" content="Wednesday, December 9 at 4:00 PM Pacific, 7:00 PM Eastern. Free. 180 hours a year saved per employee. Everyone who signs up gets the recording.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.hiimalex.ai/">
 <link rel="canonical" href="https://www.hiimalex.ai/">
-<meta property="og:image" content="https://www.hiimalex.ai/og-quickstart.png?v=18">
+<meta property="og:image" content="https://www.hiimalex.ai/api/og-live">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Claude Quick Start with Alex: one hour on a video call to get Claude set up on your computer.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Claude for engineering and construction firms with 5 to 50 people">
-<meta name="twitter:description" content="For engineering and construction firms with 5 to 50 people. One 60 minute video call: I install Claude Code on your computer, connect the apps you already use, and show you how to use it.">
-<meta name="twitter:image" content="https://www.hiimalex.ai/og-quickstart.png?v=18">
-<meta name="twitter:image:alt" content="The Claude Quick Start with Alex: one hour on a video call to get Claude set up on your computer.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👋%3C/text%3E%3C/svg%3E">
 <!-- Vercel Web Analytics -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -43,336 +38,373 @@
     --accent-soft:#ffb37a;
     --ok:#5ad19a;
     --radius:14px;
-    --maxw:820px;
+    --maxw:860px;
     --font:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
   }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;line-height:1.55}
+  body{overflow-wrap:break-word}
   a{color:var(--accent-soft);text-decoration:none}
   a:hover{color:var(--accent);text-decoration:underline}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-  .m-only{display:none}
 
-  header.top{padding:20px 0;border-bottom:1px solid var(--line)}
+  /* Sticky countdown bar, the pattern from the earlier webinar homepage (commit 2445466).
+     The date is fixed in the markup, so the bar is right even with scripts off. */
+  .topbar{display:flex;position:sticky;top:0;z-index:50;align-items:center;gap:10px;
+          padding:10px 24px;background:#1a1206;border-bottom:1px solid rgba(255,122,26,.4);
+          color:var(--ink);font-size:14.5px;text-decoration:none;min-height:44px}
+  .topbar:hover{background:#221708;text-decoration:none;color:var(--ink)}
+  .tb-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:0 0 auto;animation:tbpulse 2s ease-in-out infinite}
+  @keyframes tbpulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .tb-long{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tb-short{display:none;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tb-count{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:700;white-space:nowrap}
+  .tb-cta{font-weight:700;color:var(--accent);white-space:nowrap}
+
+  header.top{padding:18px 0;border-bottom:1px solid var(--line)}
   header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .brand{font-weight:700;letter-spacing:-.01em}
+  .brand{font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+  .brand:hover{color:var(--ink);text-decoration:none}
   .brand .wave{display:inline-block;transform-origin:70% 70%;animation:wave 2.4s ease-in-out infinite}
   @keyframes wave{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(14deg)}20%{transform:rotate(-8deg)}30%{transform:rotate(14deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(10deg)}}
-  @media (prefers-reduced-motion:reduce){.brand .wave{animation:none}}
+  @media (prefers-reduced-motion:reduce){.brand .wave,.tb-dot{animation:none}html{scroll-behavior:auto}}
 
-  .btn{display:inline-block;background:var(--accent);color:#0b0d10;font-weight:700;font-size:18px;padding:17px 34px;border-radius:12px;border:none;cursor:pointer;line-height:1.2;text-align:center;min-height:52px}
+  .btn{display:inline-block;background:var(--accent);color:#0b0d10;font-weight:700;font-size:18px;padding:17px 34px;border-radius:12px;border:none;cursor:pointer;line-height:1.2;text-align:center;min-height:52px;font-family:inherit}
   .btn:hover{background:#ff8c3a;color:#0b0d10;text-decoration:none}
-  .cta-note{color:var(--ink-dim);font-size:14.5px;margin:14px 0 0;max-width:500px;text-wrap:pretty}
-  .cta-note a{color:var(--ink)}
-  .cta-note b{color:var(--ink);font-weight:650}
+  .btn[disabled]{opacity:.7;cursor:default}
+  .cta-note{color:var(--ink-dim);font-size:14px;margin:14px 0 0;text-wrap:pretty}
+  .cta-note a{color:var(--ink);text-decoration:underline}
 
   /* hero */
-  .hero{padding:44px 0 26px}
-  #offer{padding-top:34px}
-  .hero .wrap{display:grid;grid-template-columns:1fr auto;gap:44px;align-items:start}
+  .hero{padding:40px 0 40px}
   .eyebrow{text-wrap:balance;color:var(--accent-soft);font-size:13.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px}
-  h1{text-wrap:balance;font-size:40px;line-height:1.12;letter-spacing:-.024em;margin:0 0 18px;font-weight:800}
+  h1{text-wrap:balance;font-size:38px;line-height:1.13;letter-spacing:-.024em;margin:0 0 24px;font-weight:800}
   h1 .accent{color:var(--accent)}
+  .hero-row{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:36px;align-items:start}
   .lede{color:var(--ink-dim);font-size:18px;margin:0 0 20px}
-  .lede b{color:var(--ink);font-weight:650}
-  .hero-photo{width:190px;height:190px;border-radius:50%;object-fit:cover;border:3px solid var(--line);box-shadow:0 16px 48px rgba(0,0,0,.35);margin-top:30px}
-  .value-line{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin:0 0 6px}
-  .value-line .big{font-size:40px;font-weight:850;color:var(--accent);letter-spacing:-.02em;line-height:1}
-  .value-line .label{color:var(--ink);font-size:16.5px;font-weight:650;line-height:1.35;max-width:320px;text-wrap:balance}
-  .value-link{margin:0 0 4px;font-size:15px}
-  .hero-btn{margin:14px 0 12px}
-  .promise{margin:0 0 6px;max-width:560px}
-  .proof-strip{margin:18px 0 0;color:var(--ink-dim);font-size:14.5px}
-  .proof-strip::after{content:"";display:table;clear:both}
-  .strip-photo{display:none;float:left;width:64px;height:64px;border-radius:50%;object-fit:cover;margin:2px 12px 4px 0;border:2px solid var(--line)}
-  .proof-strip b{color:var(--ink)}
+  .when{margin:0;padding:14px 16px;background:var(--bg-elev);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;line-height:1.45}
+  .when b{display:block;font-size:17.5px;font-weight:700}
+  .when .zones{display:block;font-size:16.5px;font-weight:650;margin-top:2px}
+  .when .local{display:block;color:var(--accent-soft);font-size:15px;margin-top:6px}
+  .when .count{display:block;color:var(--accent);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:6px}
+  .when .local:empty,.when .count:empty{display:none}
+  .hero-points{list-style:none;margin:18px 0 0;padding:0;color:var(--ink-dim);font-size:16px}
+  .hero-points li{position:relative;padding:0 0 6px 26px}
+  .hero-points li::before{content:"✓";position:absolute;left:2px;color:var(--ok);font-weight:800}
+
+  /* registration form */
+  .reg-form{background:var(--bg-elev);border:1px solid rgba(255,122,26,.5);border-radius:var(--radius);padding:24px;scroll-margin-top:64px}
+  .reg-form h2{font-size:21px;margin:0 0 16px;letter-spacing:-.01em}
+  .reg-form .field{margin:0 0 16px}
+  .reg-form label{display:block;font-size:15px;font-weight:650;margin:0 0 6px}
+  .reg-form label .opt{color:var(--ink-dim);font-weight:500}
+  .reg-form input[type="text"],.reg-form input[type="email"],.reg-form input[type="tel"]{display:block;width:100%;min-height:52px;padding:14px 16px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px}
+  .reg-form input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .reg-form .btn{display:block;width:100%}
+  .form-msg{display:none;margin:0 0 16px;padding:12px 14px;border-radius:10px;background:#2a1508;border:1px solid var(--accent);font-size:15px}
+  .form-msg.on{display:block}
+  .form-msg a{color:var(--ink);text-decoration:underline}
 
   section{padding:52px 0;border-top:1px solid var(--line)}
-  h2{font-size:28px;line-height:1.2;letter-spacing:-.018em;margin:0 0 10px;font-weight:780}
-  .section-lede{color:var(--ink-dim);margin:0 0 24px;font-size:16px}
+  h2{font-size:28px;line-height:1.2;letter-spacing:-.018em;margin:0 0 14px;font-weight:780}
+  section p{margin:0 0 12px}
+  .plain{color:var(--ink-dim);font-size:17px;max-width:660px}
+  .plain:last-child{margin-bottom:0}
+  .plain b{color:var(--ink);font-weight:650}
 
-  /* how the hour goes */
-  .steps{list-style:none;margin:0;padding:0;counter-reset:s}
-  .steps li{counter-increment:s;position:relative;padding:0 0 18px 52px}
-  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:rgba(255,122,26,.14);color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center}
-  .steps b{display:block;font-size:17px;margin-bottom:2px;padding-top:6px}
-  .steps span{color:var(--ink-dim);font-size:15.5px}
+  .agenda{list-style:none;margin:0;padding:0;max-width:660px}
+  .agenda li{position:relative;padding:0 0 14px 28px;font-size:17px;color:var(--ink-dim)}
+  .agenda li b{color:var(--ink);font-weight:650}
+  .agenda li:last-child{padding-bottom:0}
+  .agenda li::before{content:"";position:absolute;left:4px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--accent)}
 
-  /* the value stack */
-  .stack-card{background:var(--bg-elev);border:1px solid rgba(255,122,26,.5);border-radius:var(--radius);padding:8px 24px 24px}
-  .stack{list-style:none;margin:0;padding:0}
-  .stack li{display:grid;grid-template-columns:1fr auto;gap:18px;padding:16px 0;border-bottom:1px dashed var(--line)}
-  .stack .it b{display:block;font-size:17px;line-height:1.3}
-  .stack .it .what{display:block;color:var(--ink-dim);font-size:15px;margin-top:4px}
-  .stack .it .fix{display:block;color:var(--ink);font-size:14px;margin-top:6px;opacity:.92}
-  .stack .it .fix em{font-style:normal;color:var(--accent-soft);font-weight:700}
-  .stack .val{white-space:nowrap;text-align:right;font-size:16px;font-weight:700;color:var(--ink-dim);padding-top:1px}
-  .stack .val s{text-decoration-thickness:2px;text-decoration-color:var(--accent)}
-  .stack .val.inc{color:var(--ok)}
-  .totals{margin:18px 0 0}
-  .totals .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:6px 0}
-  .totals .row.total{color:var(--ink-dim);font-size:18px;font-weight:700}
-  .totals .row.total s{text-decoration-thickness:2px;text-decoration-color:var(--accent)}
-  .totals .row.price{font-size:20px;font-weight:800}
-  .totals .row.price .big{font-size:40px;color:var(--accent);letter-spacing:-.02em;line-height:1}
-  .totals .small{color:var(--ink-dim);font-size:14.5px;margin:4px 0 0}
-  .stack-cta{margin-top:22px}
+  .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 20px}
+  .num{background:var(--bg-elev);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px}
+  .num b{display:block;font-size:34px;line-height:1.1;letter-spacing:-.02em;color:var(--accent);font-weight:800}
+  .num span{display:block;color:var(--ink-dim);font-size:15px;margin-top:6px}
 
-  /* real LinkedIn screenshots, light on a dark page on purpose */
-  .shots{display:grid;gap:14px}
-  .shot{margin:0}
-  .shot a{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;transition:border-color .15s}
-  .shot a:hover{border-color:var(--accent);text-decoration:none}
-  .shot img{display:block;width:100%;height:auto}
-  /* the screenshot text is too small to read on a phone, so the verbatim words show as text there */
-  .shot .cap{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .teacher{display:flex;align-items:center;gap:20px}
+  .teacher-photo{flex:0 0 96px;width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--line);box-shadow:0 16px 48px rgba(0,0,0,.35)}
+  .teacher p{margin:0;font-size:17px;color:var(--ink-dim)}
+  .teacher p b{color:var(--ink);font-weight:650}
 
-  /* questions */
-  .faq h3{font-size:17.5px;margin:20px 0 6px;letter-spacing:-.01em}
-  .faq h3:first-of-type{margin-top:0}
-  .faq p{margin:0;color:var(--ink-dim);font-size:15.5px}
-  .faq-cta{margin-top:30px}
-
-  /* final call */
   .final{text-align:center}
-  .final .section-lede{max-width:580px;margin-left:auto;margin-right:auto}
-  .final .cta-note{margin-left:auto;margin-right:auto}
-
-  /* one line to the Audit */
-  #next{padding:26px 0}
-  #next p{margin:0;color:var(--ink-dim);font-size:16px}
+  .final .plain{margin-left:auto;margin-right:auto}
+  .final .when-line{font-size:18px;font-weight:650;margin:0 0 22px}
+  .next{margin:26px auto 0;color:var(--ink-dim);font-size:15.5px;max-width:560px}
 
   footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink-dim);font-size:14px}
-  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-  footer .social a{margin-left:16px;color:var(--ink-dim);display:inline-block;padding:12px 6px}
-  footer .social a:first-child{margin-left:0}
-  footer .social a:hover{color:var(--accent)}
+  footer a{color:var(--ink-dim);text-decoration:underline}
+  footer a:hover{color:var(--accent)}
 
-  .guide-form{display:flex;flex-wrap:wrap;gap:12px;max-width:640px}
-  .guide-form input{flex:1 1 200px;min-height:52px;padding:14px 16px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg-elev);border:1px solid var(--line);border-radius:12px}
-  .guide-form input:focus{outline:none;border-color:var(--accent)}
-  .guide-form .btn{flex:1 1 100%}
+  @media(max-width:800px){
+    /* One column. The form moves up, right under the date, and the three
+       check marks drop below it, so the first field shows on a phone screen. */
+    .hero-row{display:flex;flex-direction:column;gap:0}
+    .hero-info{display:contents}
+    .hero-info .lede{order:1}
+    .hero-info .when{order:2;margin-bottom:20px}
+    .reg-form{order:3;width:100%;max-width:520px;scroll-margin-top:84px}
+    .hero-points{order:4;margin-top:22px}
+  }
   @media(max-width:700px){
     .wrap{padding:0 16px}
-    .hero{padding:18px 0 18px}
-    #offer{padding-top:26px}
-    .hero .wrap{grid-template-columns:1fr;gap:0}
+    /* Two short rows on a phone: the date on top, the countdown and the link under it. */
+    .topbar{padding:8px 16px;font-size:13.5px;gap:2px 8px;flex-wrap:wrap}
+    .tb-long{display:none}
+    .tb-short{display:block;flex:1 1 calc(100% - 16px);white-space:normal;overflow:visible}
+    .tb-count{margin-left:16px}
+    .tb-cta{margin-left:auto}
     header.top{padding:14px 0}
-    .hero-photo{display:none}
-    .strip-photo{display:block}
+    .hero{padding:22px 0 30px}
     .eyebrow{font-size:12.5px}
-    h1{font-size:28px;margin-bottom:14px}
-    .lede{font-size:16px;margin-bottom:16px}
-    .value-line .big{font-size:34px}
-    .value-line .label{font-size:15.5px}
+    h1{font-size:27px;margin-bottom:16px}
+    .lede{font-size:16.5px;margin-bottom:14px}
+    .when b{font-size:16.5px}
+    .when .zones{font-size:15.5px}
+    .reg-form{padding:18px 16px}
     .btn{display:block;width:100%;padding:17px 18px}
-    .stack-card{padding:4px 16px 20px}
-    .stack li{grid-template-columns:1fr;gap:4px}
-    .stack .val{order:-1;text-align:left;font-size:14.5px}
-    .m-only{display:inline}
-    .shot a{display:none}
-    .shot{background:var(--bg-elev);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-    .shot .cap{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:normal;color:var(--ink-dim);font-size:15px}
-    .shot .cap b{color:var(--ink);font-weight:650}
-    h2{font-size:25px}
+    section{padding:40px 0}
+    h2{font-size:24px}
+    .nums{grid-template-columns:minmax(0,1fr)}
+    .num b{font-size:30px}
+    .teacher{align-items:flex-start;gap:16px}
+    .teacher-photo{flex-basis:72px;width:72px;height:72px}
   }
   @media(max-width:360px){
-    h1{font-size:25px}
+    h1{font-size:24px}
     .eyebrow{font-size:11.5px}
-    .value-line .big{font-size:30px}
+    .teacher{flex-direction:column;gap:12px}
+    .teacher-photo{flex-basis:auto}
   }
 </style>
 </head>
 <body>
 
+<a class="topbar" id="topbar" href="#register">
+  <span class="tb-dot" aria-hidden="true"></span>
+  <span class="tb-long" id="tb-long">Free live case study and Q&amp;A · Wednesday, December 9 · 4:00 PM Pacific · 7:00 PM Eastern</span>
+  <span class="tb-short" id="tb-short">Live Wed, Dec 9 · 4 PM PT · 7 PM ET</span>
+  <span class="tb-count" id="tb-count"></span>
+  <span class="tb-cta" id="tb-cta">Save my seat →</span>
+</a>
+
 <header class="top">
   <div class="wrap">
-    <div class="brand"><span class="wave">👋</span> Hi, I'm Alex</div>
+    <a class="brand" href="/"><span class="wave" aria-hidden="true">👋</span> Hi, I'm Alex</a>
   </div>
 </header>
 
 <section class="hero" style="border-top:none">
   <div class="wrap">
-    <div class="hero-text">
-      <p class="eyebrow">For engineering and construction firms with 5 to 50 people</p>
-      <h1>Get Claude working on your computer in one hour, <span class="accent">with an engineer walking you through every click.</span></h1>
-      <p class="lede"><b>I install Claude Code, the version of Claude that works with your files, connect the apps you already use, and show you how to use it on your own work.</b> One hour on a video call, no tech skills needed.</p>
-      <a class="btn hero-btn" href="/book">Book your Quick Start →</a>
-      <p class="cta-note promise"><b>The Quick Start Promise:</b> Claude Code is running on your computer by the end of the call, or I keep going at no extra charge.</p>
-      <p class="proof-strip"><img class="strip-photo" src="alex.jpg" alt="Alex Coffman" width="64" height="64"><b>I'm an engineer too.</b> Alex Coffman, licensed Professional Engineer (PE), PMP, former principal engineer for the federal government, 50+ one to one Claude setups.</p>
+    <p class="eyebrow">Free live case study and Q&amp;A · Wednesday, December 9</p>
+    <h1>How I saved 30 hours per project with automation and AI tools. <span class="accent">That is 180 hours a year for every employee.</span></h1>
+    <div class="hero-row">
+      <div class="hero-info">
+        <p class="lede">I'll show you, live, what I did at my old construction organization: how I found where the hours were going, what I did about it, and what worked. Then I'll take your questions.</p>
+        <p class="when" id="when">
+          <b>Wednesday, December 9, 2026</b>
+          <span class="zones">4:00 PM Pacific (PT) · 7:00 PM Eastern (ET)</span>
+          <span class="local" id="when-local"></span>
+          <span class="count" id="when-count"></span>
+        </p>
+        <ul class="hero-points">
+          <li>Free, live and online</li>
+          <li>Live Q&amp;A: bring your questions</li>
+          <li>Can't make it live? Sign up and I'll send you the recording</li>
+        </ul>
+      </div>
+      <form class="reg-form" id="register" action="/api/subscribe" method="POST" aria-labelledby="reg-title">
+        <h2 id="reg-title">Save my free seat</h2>
+        <p class="form-msg" id="form-msg" role="alert"></p>
+        <div class="field">
+          <label for="reg-name">Your name</label>
+          <input id="reg-name" type="text" name="name" autocomplete="name" maxlength="150" required />
+        </div>
+        <div class="field">
+          <label for="reg-email">Email</label>
+          <input id="reg-email" type="email" name="email_address" autocomplete="email" maxlength="200" required />
+        </div>
+        <div class="field">
+          <label for="reg-phone">Phone <span class="opt">(optional)</span></label>
+          <input id="reg-phone" type="tel" name="phone" autocomplete="tel" maxlength="30" />
+        </div>
+        <input type="hidden" name="src" value="live-dec9" />
+        <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
+          <label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <button class="btn" type="submit" id="reg-btn">Save my free seat</button>
+        <p class="cta-note" id="reg-note">I'll email you the link to join before we start, and the recording after. If you sign up too late to get the link in time, you still get the recording.</p>
+        <p class="cta-note">By signing up you agree that I can email you about this session, the recording and what I do next. Leave a phone number only if you're happy to get a call or text from me. Reply "stop" to any email and I'll take you off the list. <a href="/privacy/">Privacy</a></p>
+      </form>
     </div>
-    <img class="hero-photo" src="alex.jpg" alt="Alex Coffman" width="190" height="190">
+  </div>
+</section>
+
+<section id="cover">
+  <div class="wrap">
+    <h2>What I'll show you</h2>
+    <ul class="agenda">
+      <li><b>Where the hours were going.</b> How I found the time that was being lost on each project.</li>
+      <li><b>What I did about it.</b> The automation and AI tools I put to work.</li>
+      <li><b>What worked.</b> The changes that saved 30 hours per project.</li>
+      <li><b>What carries over to your work, and what does not.</b> My old job was in construction. Yours may not be. I'll be straight about the difference.</li>
+      <li><b>Your questions, answered live.</b> Bring the one job your team repeats the most.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="numbers">
+  <div class="wrap">
+    <h2>The numbers</h2>
+    <div class="nums">
+      <div class="num"><b>30 hours</b><span>saved on each project</span></div>
+      <div class="num"><b>6 projects</b><span>run by each person in a year</span></div>
+      <div class="num"><b>180 hours</b><span>saved a year for every employee</span></div>
+    </div>
+    <p class="plain">180 hours is four and a half 40 hour work weeks. That is the time each person got back, every year.</p>
+    <p class="plain">These are my results from my old construction organization. Yours will be different. In the session I'll show you how I got them, so you can judge what would work where you are.</p>
   </div>
 </section>
 
 <section id="fit">
   <div class="wrap">
-    <h2>Made for engineering and construction firm owners</h2>
-    <p class="section-lede" style="margin:0">You own or run an engineering or construction firm with 5 to 50 people. You have heard Claude can help, and you don't have time to figure out the setup. You will be talking to an engineer, not a salesperson.</p>
+    <h2>Who it's for</h2>
+    <p class="plain">You run operations, projects, engineering or a plant, and your team does the same manual steps again and again.</p>
+    <p class="plain">You have heard a lot about what AI could do. This is one real example of what it did, with the hours counted.</p>
   </div>
 </section>
 
-<section id="how">
+<section id="teacher">
   <div class="wrap">
-    <h2>How the hour goes</h2>
-    <ol class="steps">
-      <li><b>Install</b><span>Claude Code goes onto your computer while you share your screen.</span></li>
-      <li><b>Connect</b><span>We connect it to the apps you already use.</span></li>
-      <li><b>Learn</b><span>I show you how to use it on your own work, so you can keep going after we hang up.</span></li>
-    </ol>
-  </div>
-</section>
-
-<section id="offer">
-  <div class="wrap">
-    <h2>Everything in your Quick Start</h2>
-    <p class="section-lede">One hour, one to one, on a video call, plus what you keep after.</p>
-    <div class="stack-card">
-      <ul class="stack">
-        <li>
-          <span class="it"><b>Claude Code installed, your apps connected, and how to use it</b>
-            <span class="what">I guide every step over screen share, on your Mac or Windows computer.</span>
-            <span class="fix"><em>Others charge</em> $2,000 for a two hour Claude Code onboarding (a public Cal.com listing, October 2026).</span></span>
-          <span class="val"><s>$350</s> value</span>
-        </li>
-        <li>
-          <span class="it"><b>Training documents and a cheat sheet</b>
-            <span class="what">Everything we covered, written down.</span></span>
-          <span class="val"><s>$150</s> value</span>
-        </li>
-        <li>
-          <span class="it"><b>7 days of email support from me</b>
-            <span class="what">Hit a snag, reply, and I help you through it.</span></span>
-          <span class="val"><s>$200</s> value</span>
-        </li>
-        <li>
-          <span class="it"><b>The starter guide</b>
-            <span class="what">My PDF on getting Claude on your computer and what to try first. Also free at <a href="/setup/">hiimalex.ai/setup</a>.</span></span>
-          <span class="val inc">Free</span>
-        </li>
-        <li>
-          <span class="it"><b>$500 off the Audit</b>
-            <span class="what">Book the Audit after your Quick Start and it costs $500 less.</span></span>
-          <span class="val inc">Credit</span>
-        </li>
-      </ul>
-      <div class="totals">
-        <div class="row total"><span>Total value</span><span><s>$700</s></span></div>
-        <div class="row price"><span>Your price</span><span class="big">$300</span></div>
-        <p class="small">One payment, no subscription. Your Claude plan is paid to Anthropic (Pro is $20 a month).</p>
-      </div>
-      <div class="stack-cta">
-        <a class="btn" href="/book">Book your Quick Start →</a>
-        <p class="cta-note" style="max-width:none">Pay when you book. Rather email first? <a href="mailto:hiimalexllc@gmail.com?subject=Quick%20Start">hiimalexllc@gmail.com</a></p>
-      </div>
+    <h2>Who's teaching</h2>
+    <div class="teacher">
+      <img class="teacher-photo" src="/alex.jpg" alt="Alex Coffman" width="96" height="96">
+      <p><b>I'm Alex Coffman, an engineer.</b> Licensed Professional Engineer (PE) in electrical engineering, PMP certified by PMI, former principal engineer for the federal government.</p>
     </div>
-  </div>
-</section>
-
-<section id="proof">
-  <div class="wrap">
-    <h2>What clients say</h2>
-    <p class="section-lede">Real LinkedIn recommendations from two one to one clients, in their own words.<span class="m-only"> “…” marks words I cut.</span></p>
-    <div class="shots">
-      <figure class="shot">
-        <a href="https://www.linkedin.com/in/alexdcoffman/details/recommendations/" target="_blank" rel="noopener">
-          <img src="/testimonials/brandon-rall.webp" width="1584" height="630" loading="lazy" decoding="async"
-               alt="LinkedIn recommendation from Brandon Rall, Founder at Novellus, about working with Alex on Claude.">
-        </a>
-        <figcaption class="cap">“… Today, two months later, AI is the foundation of my business operations and has fundamentally changed how I work … I would highly recommend his services.” <b>Brandon Rall, Founder at Novellus.</b> LinkedIn, July 7, 2026.</figcaption>
-      </figure>
-      <figure class="shot">
-        <a href="https://www.linkedin.com/in/alexdcoffman/details/recommendations/" target="_blank" rel="noopener">
-          <img src="/testimonials/bailey-lammon.webp" width="1584" height="490" loading="lazy" decoding="async"
-               alt="LinkedIn recommendation from Bailey Lammon about a one to one Claude coaching session with Alex.">
-        </a>
-        <figcaption class="cap">“… I sat down with him for a 1:1 Claude coaching session. He taught me how to use agents to manage repetitive research projects necessary for outreach with my company …” <b>Bailey Lammon, author and travel advisor, after a one to one session.</b> LinkedIn, July 9, 2026.</figcaption>
-      </figure>
-    </div>
-    <p class="section-lede" style="margin:18px 0 0"><a href="https://www.linkedin.com/in/alexdcoffman/details/recommendations/" target="_blank" rel="noopener">See all of them on LinkedIn →</a></p>
-  </div>
-</section>
-
-<section id="questions" class="faq">
-  <div class="wrap">
-    <h2>Questions</h2>
-    <h3>I'm not technical. Will I be lost?</h3>
-    <p>No. Plenty of the 50+ people I have set up had never opened a terminal, and I talk you through every click.</p>
-    <h3>What do I need?</h3>
-    <p>A Mac or Windows computer you can install software on, and a paid Claude plan from Anthropic (Pro is $20 a month). The free plan does not include Claude Code.</p>
-    <h3>Is it safe to share my screen? I work with client drawings and files.</h3>
-    <p>You choose what to show me and can stop sharing at any time. What Claude Code reads goes to Anthropic to answer you. You can turn off training on your data in Claude's settings at any time (<a href="https://code.claude.com/docs/en/data-usage" target="_blank" rel="noopener">Anthropic's own page</a>).</p>
-    <h3>Can I move or cancel?</h3>
-    <p>Move it for free with 24 hours notice. Cancel for a full refund any time before I give you the training documents. <a href="/refunds/">Full terms</a>.</p>
-    <div class="faq-cta"><a class="btn" href="/book">Book your Quick Start →</a></div>
   </div>
 </section>
 
 <section class="final">
   <div class="wrap">
-    <h2>One hour, and Claude Code is running on your computer.</h2>
-    <a class="btn" href="/book">Book your Quick Start →</a>
-    <p class="cta-note"><b><span id="qs-spots">Up to 3 Quick Starts a week.</span></b> One a day, Monday to Friday, 9 to 5 Pacific. Pick a time at least one day ahead and pay when you book.</p>
-  </div>
-</section>
-
-<section id="next">
-  <div class="wrap">
-    <p>Want work automated after your Quick Start? <a href="/audit/">See the Audit and the Build →</a></p>
-  </div>
-</section>
-
-<section id="guide">
-  <div class="wrap">
-    <h2>Not ready to book? Start with the free guide.</h2>
-    <p class="section-lede">My starter guide as a PDF: how to get Claude on your computer and what to try first.</p>
-    <form class="guide-form" action="/api/subscribe" method="POST">
-      <input type="text" name="name" placeholder="Your first name" autocomplete="given-name" required />
-      <input type="email" name="email_address" placeholder="you@yourfirm.com" autocomplete="email" required />
-      <input type="hidden" name="src" value="home-guide" />
-      <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
-        <label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label>
-      </div>
-      <button class="btn" type="submit">Send me the guide →</button>
-    </form>
-    <p class="cta-note">Opens straight away. No spam, and you can reply "stop" any time.</p>
+    <h2 id="final-h">It happens live, once.</h2>
+    <p class="when-line">Wednesday, December 9, 2026 · 4:00 PM Pacific · 7:00 PM Eastern</p>
+    <p class="plain" id="final-p">Come live and you can ask your own questions. If you can't make it, sign up anyway and I'll send you the recording.</p>
+    <p style="margin-top:24px"><a class="btn" id="final-btn" href="#register">Save my free seat</a></p>
+    <p class="next">Coming next: on Thursday, December 10, a second free session on how to use AI in your business. Sign up for this one and I'll send you the details.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div>© <span id="yr"></span> Hi I'm Alex LLC · Wyoming · <a href="mailto:hiimalexllc@gmail.com">hiimalexllc@gmail.com</a> · <a href="/refunds/">Refunds</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a><br><a href="/book">Book a Quick Start</a> · <a href="/audit/">Audit and Build</a> · <a href="/setup/">Free setup guide</a> · <a href="/starter-guide.pdf">Starter guide PDF</a> · <a href="/score/">Automation Score</a><br>I work for myself. I am not part of Anthropic.</div>
-    <div class="social">
-      <a href="https://www.linkedin.com/in/alexdcoffman/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://x.com/hiimalexllc" target="_blank" rel="noopener">X</a>
-    </div>
+    <div>© <span id="yr">2026</span> Hi I'm Alex LLC · Wyoming · <a href="mailto:hiimalexllc@gmail.com">hiimalexllc@gmail.com</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a><br>I work for myself. I am not part of Anthropic.</div>
   </div>
 </footer>
 
 <script>
-  document.getElementById('yr').textContent=new Date().getFullYear();
-  // Live Quick Start count, in Pacific time. A spot on a day that has passed is gone.
-  // Up to 3 a week, one a day, Monday to Friday, booked at least a day ahead
-  // (matches the Cal.com limits), so only days after today count.
-  // Once a week has no spot days left, the line shows the coming week.
-  (function(){
-    if (!window.Intl) return;
-    var el = document.getElementById('qs-spots');
-    if (!el) return;
-    var parts = {};
-    new Intl.DateTimeFormat('en-US', {timeZone:'America/Los_Angeles', weekday:'short', year:'numeric', month:'numeric', day:'numeric'})
-      .formatToParts(new Date()).forEach(function(p){ parts[p.type] = p.value; });
-    var dow = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(parts.weekday);
-    var cap = 3;
-    var left = dow === 0 ? 0 : Math.min(cap, [1,2,3,4,5].filter(function(d){ return d > dow; }).length);
-    if (left) {
-      el.textContent = 'Only ' + left + (left === 1 ? ' spot' : ' spots') + ' left this week.';
-      return;
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// One instant drives everything on this page.
+// Wednesday, December 9, 2026 at 4:00 PM Pacific Standard Time (UTC minus 8)
+// = 7:00 PM Eastern Standard Time = 2026-12-10T00:00:00Z.
+// The calendar hold is 60 minutes.
+(function () {
+  var START = Date.UTC(2026, 11, 10, 0, 0, 0);
+  var END = START + 60 * 60 * 1000;
+
+  function $(id) { return document.getElementById(id); }
+  var tbLong = $('tb-long'), tbShort = $('tb-short'), tbCount = $('tb-count'), tbCta = $('tb-cta');
+  var whenLocal = $('when-local'), whenCount = $('when-count');
+  var regTitle = $('reg-title'), regBtn = $('reg-btn'), regNote = $('reg-note');
+  var finalH = $('final-h'), finalP = $('final-p'), finalBtn = $('final-btn');
+
+  // The same moment in the visitor's own time zone.
+  try {
+    var d = new Date(START);
+    var local = d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) +
+      ', ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+    whenLocal.textContent = 'Your local time: ' + local;
+  } catch (e) { /* the fixed Pacific and Eastern times above still show */ }
+
+  // A message when the signup function sent the visitor back.
+  try {
+    var e = new URLSearchParams(location.search).get('e');
+    var msg = $('form-msg');
+    if (e === 'email') {
+      msg.textContent = 'That email did not look right. Please check it and try again.';
+      msg.className = 'form-msg on';
+    } else if (e === 'save') {
+      msg.innerHTML = 'Your sign up was not saved. That is a problem on my side, not yours. Please try again, or email <a href="mailto:hiimalexllc@gmail.com?subject=Save%20my%20seat%20for%20December%209">hiimalexllc@gmail.com</a> and I will add you by hand.';
+      msg.className = 'form-msg on';
     }
-    var monday = new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day + (8 - dow) % 7));
-    var label = new Intl.DateTimeFormat('en-US', {timeZone:'UTC', month:'long', day:'numeric'}).format(monday);
-    el.textContent = cap + ' spots open for the week starting Monday, ' + label + '.';
-  })();
+  } catch (err) {}
+
+  var form = $('register');
+  form.addEventListener('submit', function () {
+    regBtn.disabled = true;
+    regBtn.textContent = 'Saving…';
+  });
+  // If the visitor comes back with the back button, the button works again.
+  window.addEventListener('pageshow', function () {
+    regBtn.disabled = false;
+    setState(state, true);
+  });
+
+  var state = '';
+  function setState(next, force) {
+    if (next === state && !force) return;
+    state = next;
+    if (next === 'before') {
+      regTitle.textContent = 'Save my free seat';
+      regBtn.textContent = 'Save my free seat';
+      finalBtn.textContent = 'Save my free seat';
+      tbCta.textContent = 'Save my seat →';
+    } else if (next === 'live') {
+      tbLong.textContent = 'The live case study and Q&A is on right now';
+      tbShort.textContent = 'Live right now';
+      tbCount.textContent = '';
+      tbCta.textContent = 'Get the recording →';
+      whenCount.textContent = 'Live right now. Signed up already? Use the link in your email.';
+      regTitle.textContent = 'Send me the recording';
+      regBtn.textContent = 'Send me the recording';
+      regNote.textContent = 'The session is live right now. Sign up and I will email you the recording.';
+      finalH.textContent = 'It is live right now.';
+      finalP.textContent = 'Signed up already? Use the link in your email. If not, sign up and I will send you the recording.';
+      finalBtn.textContent = 'Send me the recording';
+    } else {
+      tbLong.textContent = 'The live case study and Q&A has ended. Sign up and I will send you the recording.';
+      tbShort.textContent = 'The live session has ended';
+      tbCount.textContent = '';
+      tbCta.textContent = 'Get the recording →';
+      whenCount.textContent = 'The live session has ended. Sign up and I will send you the recording.';
+      regTitle.textContent = 'Send me the recording';
+      regBtn.textContent = 'Send me the recording';
+      regNote.textContent = 'The live session has ended. Sign up and I will email you the recording.';
+      finalH.textContent = 'Missed it live?';
+      finalP.textContent = 'Sign up and I will send you the recording.';
+      finalBtn.textContent = 'Send me the recording';
+    }
+  }
+
+  function tick() {
+    var now = Date.now();
+    if (now >= END) { setState('after'); return; }
+    if (now >= START) { setState('live'); return; }
+    setState('before');
+    var secs = Math.floor((START - now) / 1000);
+    var dd = Math.floor(secs / 86400); secs -= dd * 86400;
+    var h = Math.floor(secs / 3600); secs -= h * 3600;
+    var m = Math.floor(secs / 60); var s = secs - m * 60;
+    var parts = dd > 0 ? [dd + 'd', h + 'h', m + 'm']
+              : h > 0 ? [h + 'h', m + 'm', s + 's']
+              :         [m + 'm', s + 's'];
+    tbCount.textContent = 'in ' + parts.join(' ');
+    whenCount.textContent = 'Starts in ' + parts.join(' ');
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
 </script>
 </body>
 </html>

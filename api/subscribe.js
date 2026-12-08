@@ -42,8 +42,12 @@ async function recordToGForm(name, email, diagnostics) {
       redirect: 'manual',
     });
     console.log(JSON.stringify({ type: 'gform_result', status: gres.status, email }));
+    // Google answers 200 when the row is written. Anything else (a closed form,
+    // a changed field, a sign in wall) means the row was NOT saved.
+    return gres.status === 200;
   } catch (err) {
     console.error('GForm submit failed:', err && err.message);
+    return false;
   }
 }
 
@@ -83,6 +87,9 @@ export default async function handler(req, res) {
   // Optional firm name from the case study signup form (2026-12-01). It rides in the
   // diagnostics column, so the "|" separator and line breaks are taken out.
   const firm = String(body.firm || '').replace(/\s*[|\r\n]+\s*/g, ' ').trim().slice(0, 150);
+  // Optional phone number from the live session signup form (2026-12-08). It rides in
+  // the diagnostics column like firm does. Only phone characters are kept.
+  const phone = String(body.phone || '').replace(/[^0-9+()./ x-]/gi, '').replace(/\s+/g, ' ').trim().slice(0, 30);
 
   // Which form this came from. The Origin header only carries the host, so
   // without this a homepage submission and a /setup submission are identical in
@@ -95,8 +102,12 @@ export default async function handler(req, res) {
   // Where the browser goes next. Case study signups (src starting "casestudy") land
   // on the case study video page; every other form keeps the starter guide PDF.
   const isCaseStudy = src.toLowerCase().startsWith('casestudy');
-  const nextOk = isCaseStudy ? '/casestudy/watch/' : '/starter-guide.pdf';
-  const nextBadEmail = isCaseStudy ? '/casestudy/#register' : '/starter-guide.pdf';
+  // Live session signups (src starting "live", added 2026-12-08) land on the
+  // confirmation page. If the row could not be saved they are sent back to the form
+  // with a plain message, so nobody is told they have a seat when no row exists.
+  const isLive = src.toLowerCase().startsWith('live');
+  const nextOk = isLive ? '/registered/' : isCaseStudy ? '/casestudy/watch/' : '/starter-guide.pdf';
+  const nextBadEmail = isLive ? '/?e=email#register' : isCaseStudy ? '/casestudy/#register' : '/starter-guide.pdf';
 
   const flags = [];
 
@@ -147,13 +158,23 @@ export default async function handler(req, res) {
   const diagnostics = [
     `src=${src || 'none'}`,
     ...(firm ? [`firm=${firm}`] : []),
+    ...(phone ? [`phone=${phone}`] : []),
     `ip=${ip || 'none'}`,
     `ua=${ua ? ua.slice(0, 120) : 'none'}`,
     `origin=${origin ? origin.slice(0, 80) : 'none'}`,
     `flags=${flags.length ? flags.join('+') : 'none'}`,
   ].join(' | ');
 
-  await recordToGForm(recordedName, email, diagnostics);
+  const saved = await recordToGForm(recordedName, email, diagnostics);
+
+  // Only the live session form acts on a failed save. Every older form keeps its
+  // old behaviour and goes on to its usual page.
+  if (isLive && !saved) {
+    console.error(JSON.stringify({ type: 'lead_not_saved', at: new Date().toISOString(), name, email, phone, src }));
+    res.writeHead(302, { Location: '/?e=save#register' });
+    res.end();
+    return;
+  }
 
   res.writeHead(302, { Location: nextOk });
   res.end();
