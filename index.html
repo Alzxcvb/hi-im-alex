@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- build live-dec9-v1 2026-12-08. The page this replaced is saved at /archive/2026-12-08/ and still serves at /home -->
-<title>Free live case study and Q&amp;A: 30 hours saved per project with automation and AI tools</title>
-<meta name="description" content="Wednesday, December 9, 2026 at 4:00 PM Pacific, 7:00 PM Eastern. I show how I saved 30 hours per project, 180 hours a year per employee, with automation and AI tools. Free. Everyone who signs up gets the recording.">
+<title>Free live case study and Q&amp;A: how I saved 30 hours per project with automation and AI tools</title>
+<meta name="description" content="Wednesday, December 9, 2026 at 4:00 PM Pacific, 7:00 PM Eastern. A case study from my old construction organization: how I saved 30 hours per project, 180 hours a year per employee, with automation and AI tools. Free. Everyone who signs up gets the recording.">
 <meta property="og:title" content="Free live case study and Q&amp;A: how I saved 30 hours per project with automation and AI tools">
-<meta property="og:description" content="Wednesday, December 9 at 4:00 PM Pacific, 7:00 PM Eastern. Free. 180 hours a year saved per employee. Everyone who signs up gets the recording.">
+<meta property="og:description" content="Wednesday, December 9 at 4:00 PM Pacific, 7:00 PM Eastern. A case study from my old construction organization: 180 hours a year saved per employee. Free. Everyone who signs up gets the recording.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.hiimalex.ai/">
 <link rel="canonical" href="https://www.hiimalex.ai/">
@@ -39,6 +39,7 @@
     --ok:#5ad19a;
     --radius:14px;
     --maxw:860px;
+    color-scheme:dark;
     --font:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
   }
   *{box-sizing:border-box}
@@ -99,7 +100,7 @@
   .reg-form .field{margin:0 0 16px}
   .reg-form label{display:block;font-size:15px;font-weight:650;margin:0 0 6px}
   .reg-form label .opt{color:var(--ink-dim);font-weight:500}
-  .reg-form input[type="text"],.reg-form input[type="email"],.reg-form input[type="tel"]{display:block;width:100%;min-height:52px;padding:14px 16px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px}
+  .reg-form input[type="text"],.reg-form input[type="email"],.reg-form input[type="tel"]{display:block;width:100%;min-height:52px;padding:14px 16px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid #667380;border-radius:12px}
   .reg-form input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
   .reg-form .btn{display:block;width:100%}
   .form-msg{display:none;margin:0 0 16px;padding:12px 14px;border-radius:10px;background:#2a1508;border:1px solid var(--accent);font-size:15px}
@@ -138,14 +139,19 @@
   footer a{color:var(--ink-dim);text-decoration:underline}
   footer a:hover{color:var(--accent)}
 
+  /* The long bar text needs about 950 pixels. Below that the short text shows. */
+  @media(max-width:980px){
+    .tb-long{display:none}
+    .tb-short{display:block}
+  }
   @media(max-width:800px){
     /* One column. The form moves up, right under the date, and the three
        check marks drop below it, so the first field shows on a phone screen. */
-    .hero-row{display:flex;flex-direction:column;gap:0}
+    .hero-row{display:flex;flex-direction:column;align-items:stretch;gap:0}
     .hero-info{display:contents}
     .hero-info .lede{order:1}
     .hero-info .when{order:2;margin-bottom:20px}
-    .reg-form{order:3;width:100%;max-width:520px;scroll-margin-top:84px}
+    .reg-form{order:3;width:100%;max-width:520px;scroll-margin-top:96px}
     .hero-points{order:4;margin-top:22px}
   }
   @media(max-width:700px){
@@ -187,7 +193,7 @@
   <span class="tb-long" id="tb-long">Free live case study and Q&amp;A · Wednesday, December 9 · 4:00 PM Pacific · 7:00 PM Eastern</span>
   <span class="tb-short" id="tb-short">Live Wed, Dec 9 · 4 PM PT · 7 PM ET</span>
   <span class="tb-count" id="tb-count"></span>
-  <span class="tb-cta" id="tb-cta">Save my seat →</span>
+  <span class="tb-cta" id="tb-cta">Save my spot →</span>
 </a>
 
 <header class="top">
@@ -198,11 +204,11 @@
 
 <section class="hero" style="border-top:none">
   <div class="wrap">
-    <p class="eyebrow">Free live case study and Q&amp;A · Wednesday, December 9</p>
-    <h1>How I saved 30 hours per project with automation and AI tools. <span class="accent">That is 180 hours a year for every employee.</span></h1>
+    <p class="eyebrow">Free live case study and Q&amp;A for operations and engineering teams</p>
+    <h1>How I saved 30 hours per project with automation and AI tools. <span class="accent">That is 180 hours a year per employee.</span></h1>
     <div class="hero-row">
       <div class="hero-info">
-        <p class="lede">I'll show you, live, what I did at my old construction organization: how I found where the hours were going, what I did about it, and what worked. Then I'll take your questions.</p>
+        <p class="lede">Does your team do the same jobs by hand again and again? At my old construction organization I found where the hours were going and got them back. I'll show you how, live, then take your questions.</p>
         <p class="when" id="when">
           <b>Wednesday, December 9, 2026</b>
           <span class="zones">4:00 PM Pacific (PT) · 7:00 PM Eastern (ET)</span>
@@ -216,11 +222,11 @@
         </ul>
       </div>
       <form class="reg-form" id="register" action="/api/subscribe" method="POST" aria-labelledby="reg-title">
-        <h2 id="reg-title">Save my free seat</h2>
-        <p class="form-msg" id="form-msg" role="alert"></p>
+        <h2 id="reg-title">Save my free spot</h2>
+        <p class="form-msg" id="form-msg" role="alert" tabindex="-1"></p>
         <div class="field">
           <label for="reg-name">Your name</label>
-          <input id="reg-name" type="text" name="name" autocomplete="name" maxlength="150" required />
+          <input id="reg-name" type="text" name="name" autocomplete="name" autocapitalize="words" maxlength="150" pattern=".*\S.*" title="Please type your name" required />
         </div>
         <div class="field">
           <label for="reg-email">Email</label>
@@ -232,11 +238,11 @@
         </div>
         <input type="hidden" name="src" value="live-dec9" />
         <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
-          <label>Company website<input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label>
+          <label>Leave this empty<input type="text" name="hp_field" tabindex="-1" autocomplete="off" /></label>
         </div>
-        <button class="btn" type="submit" id="reg-btn">Save my free seat</button>
+        <button class="btn" type="submit" id="reg-btn">Save my free spot</button>
         <p class="cta-note" id="reg-note">I'll email you the link to join before we start, and the recording after. If you sign up too late to get the link in time, you still get the recording.</p>
-        <p class="cta-note">By signing up you agree that I can email you about this session, the recording and what I do next. Leave a phone number only if you're happy to get a call or text from me. Reply "stop" to any email and I'll take you off the list. <a href="/privacy/">Privacy</a></p>
+        <p class="cta-note">The session is recorded, and the recording goes to everyone who signs up. By signing up you agree that I can email you about this session, the recording, and my other sessions and work. If you add a phone number, I may call or text you about this session or my work. Reply "stop" to any email and I'll take you off the list. <a href="/privacy/">Privacy</a></p>
       </form>
     </div>
   </div>
@@ -244,13 +250,13 @@
 
 <section id="cover">
   <div class="wrap">
-    <h2>What I'll show you</h2>
+    <h2>What you'll learn</h2>
     <ul class="agenda">
-      <li><b>Where the hours were going.</b> How I found the time that was being lost on each project.</li>
+      <li><b>How to find where your team's hours go.</b> I'll show you how I found the time that was being lost on each project.</li>
       <li><b>What I did about it.</b> The automation and AI tools I put to work.</li>
       <li><b>What worked.</b> The changes that saved 30 hours per project.</li>
-      <li><b>What carries over to your work, and what does not.</b> My old job was in construction. Yours may not be. I'll be straight about the difference.</li>
-      <li><b>Your questions, answered live.</b> Bring the one job your team repeats the most.</li>
+      <li><b>What carries over to your work, and what does not.</b> My old job was in construction. Yours may not be.</li>
+      <li><b>Your turn to ask.</b> Bring the one job your team repeats the most.</li>
     </ul>
   </div>
 </section>
@@ -261,7 +267,7 @@
     <div class="nums">
       <div class="num"><b>30 hours</b><span>saved on each project</span></div>
       <div class="num"><b>6 projects</b><span>run by each person in a year</span></div>
-      <div class="num"><b>180 hours</b><span>saved a year for every employee</span></div>
+      <div class="num"><b>180 hours</b><span>saved a year per employee</span></div>
     </div>
     <p class="plain">180 hours is four and a half 40 hour work weeks. That is the time each person got back, every year.</p>
     <p class="plain">These are my results from my old construction organization. Yours will be different. In the session I'll show you how I got them, so you can judge what would work where you are.</p>
@@ -271,14 +277,14 @@
 <section id="fit">
   <div class="wrap">
     <h2>Who it's for</h2>
-    <p class="plain">You run operations, projects, engineering or a plant, and your team does the same manual steps again and again.</p>
-    <p class="plain">You have heard a lot about what AI could do. This is one real example of what it did, with the hours counted.</p>
+    <p class="plain">You run operations, projects, engineering, IT or a plant, and your team does the same steps by hand again and again.</p>
+    <p class="plain">You have heard a lot about what AI could do. This is one real example, with the numbers.</p>
   </div>
 </section>
 
 <section id="teacher">
   <div class="wrap">
-    <h2>Who's teaching</h2>
+    <h2>Who I am</h2>
     <div class="teacher">
       <img class="teacher-photo" src="/alex.jpg" alt="Alex Coffman" width="96" height="96">
       <p><b>I'm Alex Coffman, an engineer.</b> Licensed Professional Engineer (PE) in electrical engineering, PMP certified by PMI, former principal engineer for the federal government.</p>
@@ -288,11 +294,11 @@
 
 <section class="final">
   <div class="wrap">
-    <h2 id="final-h">It happens live, once.</h2>
+    <h2 id="final-h">Come live and ask your own questions.</h2>
     <p class="when-line">Wednesday, December 9, 2026 · 4:00 PM Pacific · 7:00 PM Eastern</p>
-    <p class="plain" id="final-p">Come live and you can ask your own questions. If you can't make it, sign up anyway and I'll send you the recording.</p>
-    <p style="margin-top:24px"><a class="btn" id="final-btn" href="#register">Save my free seat</a></p>
-    <p class="next">Coming next: on Thursday, December 10, a second free session on how to use AI in your business. Sign up for this one and I'll send you the details.</p>
+    <p class="plain" id="final-p">If you can't make it, sign up anyway and I'll send you the recording.</p>
+    <p style="margin-top:24px"><a class="btn" id="final-btn" href="#register">Save my free spot</a></p>
+    <p class="next">Coming next: on Thursday, a session on how to use AI in your business.</p>
   </div>
 </section>
 
@@ -308,10 +314,11 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 // One instant drives everything on this page.
 // Wednesday, December 9, 2026 at 4:00 PM Pacific Standard Time (UTC minus 8)
 // = 7:00 PM Eastern Standard Time = 2026-12-10T00:00:00Z.
-// The calendar hold is 60 minutes.
+// No session length was given, so the page keeps its "live" state for two hours
+// before it says the session is over. The calendar hold is 60 minutes.
 (function () {
   var START = Date.UTC(2026, 11, 10, 0, 0, 0);
-  var END = START + 60 * 60 * 1000;
+  var END = START + 120 * 60 * 1000;
 
   function $(id) { return document.getElementById(id); }
   var tbLong = $('tb-long'), tbShort = $('tb-short'), tbCount = $('tb-count'), tbCta = $('tb-cta');
@@ -322,8 +329,10 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   // The same moment in the visitor's own time zone.
   try {
     var d = new Date(START);
-    var local = d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) +
-      ', ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+    // The page is in English, so a browser set to another language gets English words too.
+    var loc = /^en/i.test(navigator.language || '') ? undefined : 'en-US';
+    var local = d.toLocaleDateString(loc, { weekday: 'long', month: 'long', day: 'numeric' }) +
+      ', ' + d.toLocaleTimeString(loc, { hour: 'numeric', minute: '2-digit' });
     whenLocal.textContent = 'Your local time: ' + local;
   } catch (e) { /* the fixed Pacific and Eastern times above still show */ }
 
@@ -335,8 +344,13 @@ document.getElementById('yr').textContent = new Date().getFullYear();
       msg.textContent = 'That email did not look right. Please check it and try again.';
       msg.className = 'form-msg on';
     } else if (e === 'save') {
-      msg.innerHTML = 'Your sign up was not saved. That is a problem on my side, not yours. Please try again, or email <a href="mailto:hiimalexllc@gmail.com?subject=Save%20my%20seat%20for%20December%209">hiimalexllc@gmail.com</a> and I will add you by hand.';
+      msg.innerHTML = 'Your sign up was not saved. That is a problem on my side, not yours. Please try again, or email your name to <a href="mailto:hiimalexllc@gmail.com?subject=Sign%20me%20up%20for%20December%209">hiimalexllc@gmail.com</a>.';
       msg.className = 'form-msg on';
+    }
+    if (e === 'email' || e === 'save') {
+      msg.focus();
+      // Take the message out of the address bar, so a copied link does not show it to others.
+      history.replaceState(null, '', location.pathname + '#register');
     }
   } catch (err) {}
 
@@ -344,6 +358,8 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   form.addEventListener('submit', function () {
     regBtn.disabled = true;
     regBtn.textContent = 'Saving…';
+    // If the visitor stops the page mid way, the button comes back.
+    setTimeout(function () { regBtn.disabled = false; setState(state, true); }, 15000);
   });
   // If the visitor comes back with the back button, the button works again.
   window.addEventListener('pageshow', function () {
@@ -356,15 +372,15 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     if (next === state && !force) return;
     state = next;
     if (next === 'before') {
-      regTitle.textContent = 'Save my free seat';
-      regBtn.textContent = 'Save my free seat';
-      finalBtn.textContent = 'Save my free seat';
-      tbCta.textContent = 'Save my seat →';
+      regTitle.textContent = 'Save my free spot';
+      regBtn.textContent = 'Save my free spot';
+      finalBtn.textContent = 'Save my free spot';
+      tbCta.textContent = 'Save my spot →';
     } else if (next === 'live') {
       tbLong.textContent = 'The live case study and Q&A is on right now';
       tbShort.textContent = 'Live right now';
       tbCount.textContent = '';
-      tbCta.textContent = 'Get the recording →';
+      tbCta.textContent = 'Send me the recording →';
       whenCount.textContent = 'Live right now. Signed up already? Use the link in your email.';
       regTitle.textContent = 'Send me the recording';
       regBtn.textContent = 'Send me the recording';
@@ -373,14 +389,14 @@ document.getElementById('yr').textContent = new Date().getFullYear();
       finalP.textContent = 'Signed up already? Use the link in your email. If not, sign up and I will send you the recording.';
       finalBtn.textContent = 'Send me the recording';
     } else {
-      tbLong.textContent = 'The live case study and Q&A has ended. Sign up and I will send you the recording.';
-      tbShort.textContent = 'The live session has ended';
+      tbLong.textContent = 'The live case study and Q&A is over. Sign up and I will send you the recording.';
+      tbShort.textContent = 'The live session is over';
       tbCount.textContent = '';
-      tbCta.textContent = 'Get the recording →';
-      whenCount.textContent = 'The live session has ended. Sign up and I will send you the recording.';
+      tbCta.textContent = 'Send me the recording →';
+      whenCount.textContent = 'The live session is over. Sign up and I will send you the recording.';
       regTitle.textContent = 'Send me the recording';
       regBtn.textContent = 'Send me the recording';
-      regNote.textContent = 'The live session has ended. Sign up and I will email you the recording.';
+      regNote.textContent = 'The live session is over. Sign up and I will email you the recording.';
       finalH.textContent = 'Missed it live?';
       finalP.textContent = 'Sign up and I will send you the recording.';
       finalBtn.textContent = 'Send me the recording';

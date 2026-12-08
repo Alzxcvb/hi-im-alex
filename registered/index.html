@@ -86,7 +86,7 @@
 <main>
   <div class="wrap">
     <div class="tick" aria-hidden="true">✓</div>
-    <h1>You're in. Your seat is saved.</h1>
+    <h1 id="h1">You're in. Your spot is saved.</h1>
     <p class="lede" id="lede">I'll see you at the live case study and Q&amp;A.</p>
 
     <p class="when">
@@ -96,19 +96,18 @@
       <span class="count" id="when-count"></span>
     </p>
 
-    <ol class="steps">
+    <ol class="steps" id="steps">
       <li>
         <b>Add it to your calendar</b>
         <span>It takes ten seconds, and it sets the right time for where you are.</span>
         <div class="cal">
-          <a id="cal-google" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Live%20case%20study%20and%20Q%26A%20with%20Alex%20Coffman&amp;dates=20261210T000000Z%2F20261210T010000Z&amp;details=How%20I%20saved%2030%20hours%20per%20project%20with%20automation%20and%20AI%20tools.%20The%20link%20to%20join%20comes%20by%20email%20from%20hiimalexllc%40gmail.com%20before%20the%20start.%20https%3A%2F%2Fwww.hiimalex.ai%2F&amp;location=Online">Google Calendar</a>
-          <a id="cal-outlook" target="_blank" rel="noopener" href="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=Live%20case%20study%20and%20Q%26A%20with%20Alex%20Coffman&amp;startdt=2026-12-10T00%3A00%3A00Z&amp;enddt=2026-12-10T01%3A00%3A00Z&amp;body=How%20I%20saved%2030%20hours%20per%20project%20with%20automation%20and%20AI%20tools.%20The%20link%20to%20join%20comes%20by%20email%20from%20hiimalexllc%40gmail.com%20before%20the%20start.%20https%3A%2F%2Fwww.hiimalex.ai%2F&amp;location=Online">Outlook</a>
-          <a id="cal-ics" href="/api/calendar">Apple or other calendar</a>
+          <a id="cal-google" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Live%20case%20study%20and%20Q%26A%20with%20Alex%20Coffman&amp;dates=20261210T000000Z%2F20261210T010000Z&amp;details=How%20I%20saved%2030%20hours%20per%20project%20with%20automation%20and%20AI%20tools.%20The%20link%20to%20join%20comes%20by%20email%20before%20the%20start.%20https%3A%2F%2Fwww.hiimalex.ai%2F&amp;location=Online">Google Calendar</a>
+          <a id="cal-ics" href="/api/calendar">Outlook, Apple or other calendar</a>
         </div>
       </li>
       <li>
         <b>Watch your inbox</b>
-        <span>I'll email you the link to join before we start. It comes from hiimalexllc@gmail.com. If you don't see it, check your spam folder.</span>
+        <span>I'll email you the link to join before we start. If you don't see it, check your spam folder.</span>
       </li>
       <li>
         <b>Bring a question</b>
@@ -117,9 +116,9 @@
     </ol>
 
     <div class="more">
-      <p><b>Can't make it live?</b> You're on the list, so I'll email you the recording after.</p>
+      <p id="cant"><b>Can't make it live?</b> You're on the list, so I'll email you the recording after.</p>
       <p><b>Know someone who should see this?</b> Send them to <a href="https://www.hiimalex.ai/">hiimalex.ai</a>. It's free for them too.</p>
-      <p>Got here without signing up? <a href="/#register">Save your seat here.</a></p>
+      <p>Got here without signing up? <a href="/#register">Sign up here.</a></p>
     </div>
   </div>
 </main>
@@ -137,15 +136,29 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 // Standard Time = 7:00 PM Eastern Standard Time = 2026-12-10T00:00:00Z.
 (function () {
   var START = Date.UTC(2026, 11, 10, 0, 0, 0);
-  var END = START + 60 * 60 * 1000;
+  // No session length was given, so "live" lasts two hours here, as on the homepage.
+  var END = START + 120 * 60 * 1000;
   var whenLocal = document.getElementById('when-local');
   var whenCount = document.getElementById('when-count');
   var lede = document.getElementById('lede');
+  var h1 = document.getElementById('h1');
+  var steps = document.getElementById('steps');
+  var cant = document.getElementById('cant');
+  // Someone who signs up once the session has started gets the recording, not a seat.
+  // The calendar, join link and question steps no longer apply to them, so they go.
+  function late(text) {
+    h1.textContent = "You're on the list.";
+    lede.textContent = text;
+    whenCount.textContent = '';
+    steps.style.display = 'none';
+    cant.style.display = 'none';
+  }
   try {
     var d = new Date(START);
+    var loc = /^en/i.test(navigator.language || '') ? undefined : 'en-US';
     whenLocal.textContent = 'Your local time: ' +
-      d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) +
-      ', ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+      d.toLocaleDateString(loc, { weekday: 'long', month: 'long', day: 'numeric' }) +
+      ', ' + d.toLocaleTimeString(loc, { hour: 'numeric', minute: '2-digit' });
   } catch (e) {}
   var state = '';
   function tick() {
@@ -153,15 +166,14 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     if (now >= END) {
       if (state !== 'after') {
         state = 'after';
-        whenCount.textContent = 'The live session has ended. I will email you the recording.';
-        lede.textContent = 'The live session has ended. You are on the list, so I will email you the recording.';
+        late('The live session is over. I will email you the recording.');
       }
       return;
     }
     if (now >= START) {
       if (state !== 'live') {
         state = 'live';
-        whenCount.textContent = 'Live right now. Use the link in your email. If it did not reach you in time, I will email you the recording.';
+        late('The session is live right now. Signed up before it started? Use the link in your email. If you just signed up, I will email you the recording.');
       }
       return;
     }

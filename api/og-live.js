@@ -28,12 +28,15 @@ export default async function handler() {
       display: 'flex', fontSize: 26, letterSpacing: 3, color: ACCENT, fontWeight: 700,
     }, 'FREE LIVE CASE STUDY AND Q&A'),
     el('div', {
-      display: 'flex', fontSize: 68, fontWeight: 800, lineHeight: 1.12, marginTop: 26,
+      display: 'flex', fontSize: 64, fontWeight: 800, lineHeight: 1.12, marginTop: 22,
       letterSpacing: -1.5,
     }, 'How I saved 30 hours per project with automation and AI tools'),
     el('div', {
       display: 'flex', fontSize: 44, fontWeight: 800, color: ACCENT, marginTop: 20,
-    }, '180 hours a year for every employee'),
+    }, '180 hours a year per employee'),
+    el('div', {
+      display: 'flex', fontSize: 28, color: DIM, marginTop: 14,
+    }, 'A case study from my old construction organization'),
     el('div', {
       display: 'flex', marginTop: 'auto', alignItems: 'center', justifyContent: 'space-between',
       backgroundColor: ELEV, border: `1px solid ${LINE}`, borderLeft: `6px solid ${ACCENT}`,

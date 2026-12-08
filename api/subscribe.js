@@ -40,6 +40,8 @@ async function recordToGForm(name, email, diagnostics) {
       },
       body: params.toString(),
       redirect: 'manual',
+      // A hung request must not hold the visitor on a blank page (added 2026-12-08).
+      signal: AbortSignal.timeout(8000),
     });
     console.log(JSON.stringify({ type: 'gform_result', status: gres.status, email }));
     // Google answers 200 when the row is written. Anything else (a closed form,
@@ -82,14 +84,17 @@ export default async function handler(req, res) {
   const body = parseBody(req);
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
   const ua = String(req.headers['user-agent'] || '');
-  const name = String(body.name || '').trim().slice(0, 150);
-  const email = String(body.email_address || body.email || '').trim().slice(0, 200);
+  // A cell that starts with = + - or @ can be read as a formula by a spreadsheet,
+  // so those are taken off the front of the name and the email (added 2026-12-08).
+  const plain = (v) => String(v || '').trim().replace(/^[=+\-@\s]+/, '');
+  const name = plain(body.name).slice(0, 150);
+  const email = plain(body.email_address || body.email).slice(0, 200);
   // Optional firm name from the case study signup form (2026-12-01). It rides in the
   // diagnostics column, so the "|" separator and line breaks are taken out.
   const firm = String(body.firm || '').replace(/\s*[|\r\n]+\s*/g, ' ').trim().slice(0, 150);
   // Optional phone number from the live session signup form (2026-12-08). It rides in
   // the diagnostics column like firm does. Only phone characters are kept.
-  const phone = String(body.phone || '').replace(/[^0-9+()./ x-]/gi, '').replace(/\s+/g, ' ').trim().slice(0, 30);
+  const phone = String(body.phone || '').normalize('NFKC').replace(/[^0-9+()./ x-]/gi, '').replace(/\s+/g, ' ').trim().slice(0, 30);
 
   // Which form this came from. The Origin header only carries the host, so
   // without this a homepage submission and a /setup submission are identical in
@@ -112,7 +117,9 @@ export default async function handler(req, res) {
   const flags = [];
 
   // 1. Honeypot. The form ships a hidden field no human ever sees or fills.
-  if (String(body.company_website || '').trim()) flags.push('honeypot');
+  // The live session form names its hidden field hp_field, so a browser's autofill
+  // does not mistake it for a real "company website" box.
+  if (String(body.company_website || body.hp_field || '').trim()) flags.push('honeypot');
 
   // 2. Same origin. A browser posting our own form sends these; a script usually does not.
   const host = String(req.headers.host || '');
@@ -121,7 +128,9 @@ export default async function handler(req, res) {
   else if (host && !origin.includes(host)) flags.push('foreign origin');
 
   // 3. Machine generated names: the August 2026 bot used ten random lowercase letters.
-  if (/^[a-z]{8,12}$/.test(name)) flags.push('random name');
+  // On the live session form a lowercase one word name ("christopher") is common for
+  // real people, so there it only counts when another check has already fired.
+  if (/^[a-z]{8,12}$/.test(name) && (!isLive || flags.length)) flags.push('random name');
 
   // 4. Turnstile, once the secret exists in the environment.
   const ts = await turnstileOk(String(body['cf-turnstile-response'] || ''), ip);

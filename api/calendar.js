@@ -18,8 +18,8 @@ const LINES = [
   'DTEND:20261210T010000Z',
   'SUMMARY:Live case study and Q&A with Alex Coffman',
   'DESCRIPTION:How I saved 30 hours per project with automation and AI tools.',
-  ' \\nThe link to join comes by email from hiimalexllc@gmail.com before the',
-  '  start.\\nhttps://www.hiimalex.ai/',
+  ' \\nThe link to join comes by email before the start.\\n',
+  ' https://www.hiimalex.ai/',
   'LOCATION:Online',
   'URL:https://www.hiimalex.ai/',
   'BEGIN:VALARM',
@@ -37,7 +37,7 @@ export default function handler(req, res) {
     return;
   }
   res.setHeader('Content-Type', 'text/calendar; charset=utf-8');
-  res.setHeader('Content-Disposition', 'attachment; filename="live-case-study.ics"');
+  res.setHeader('Content-Disposition', 'inline; filename="live-case-study.ics"');
   res.setHeader('Cache-Control', 'public, max-age=300');
   res.status(200).send(LINES.join('\r\n') + '\r\n');
 }
