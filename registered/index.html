@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- build live-dec9-v1 2026-12-08 -->
+<!-- build live-dec9-v2 2026-12-09: new look, same words -->
 <title>You're in: live case study and Q&amp;A, Wednesday, December 9</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👋%3C/text%3E%3C/svg%3E">
@@ -19,71 +19,99 @@
     })(window, document, "clarity", "script", "wyicp6lzyo");
 </script>
 <style>
+  /* Same design plan as the homepage (2026-12-09): grid paper at the top, navy and one blue,
+     DIN lettering from the visitor's own device, no font host. */
   :root{
-    --bg:#0b0d10;
-    --bg-elev:#12161b;
-    --ink:#f5f6f7;
-    --ink-dim:#a8b0b8;
-    --line:#1f262e;
-    --accent:#ff7a1a;
-    --accent-soft:#ffb37a;
-    --ok:#5ad19a;
-    --radius:14px;
-    --maxw:680px;
-    --font:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
+    --paper:#fafbfd;
+    --sheet:#ffffff;
+    --ink:#0b1b3f;
+    --ink-2:#46526b;
+    --rule:#cfd8e8;
+    --grid:#e9eef6;
+    --grid-major:#dde4f0;
+    --blue:#1558e0;
+    --blue-deep:#0f41ab;
+    --on-ink:#c9d6f2;
+    --display:"DIN Alternate","Bahnschrift","Roboto Condensed","Arial Narrow",sans-serif;
+    --body:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    --maxw:720px;
+    color-scheme:light;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;line-height:1.55}
-  body{overflow-wrap:break-word}
-  a{color:var(--accent-soft);text-decoration:none}
-  a:hover{color:var(--accent);text-decoration:underline}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-  header.top{padding:18px 0;border-bottom:1px solid var(--line)}
-  .brand{font-weight:700;letter-spacing:-.01em;color:var(--ink)}
-  .brand:hover{color:var(--ink);text-decoration:none}
-  main{padding:40px 0 56px}
-  .tick{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:rgba(90,209,154,.14);color:var(--ok);font-size:28px;font-weight:800;margin:0 0 16px}
-  h1{text-wrap:balance;font-size:36px;line-height:1.14;letter-spacing:-.024em;margin:0 0 12px;font-weight:800}
-  .lede{color:var(--ink-dim);font-size:18px;margin:0 0 22px}
-  .when{margin:0 0 30px;padding:14px 16px;background:var(--bg-elev);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;line-height:1.45}
-  .when b{display:block;font-size:17.5px;font-weight:700}
-  .when .zones{display:block;font-size:16.5px;font-weight:650;margin-top:2px}
-  .when .local{display:block;color:var(--accent-soft);font-size:15px;margin-top:6px}
-  .when .count{display:block;color:var(--accent);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:6px}
+  html,body{margin:0;padding:0}
+  body{background:var(--sheet);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+  a:hover{color:var(--blue-deep)}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+  .paper{background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--grid-major) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),
+      linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+    background-position:center top;
+    border-bottom:2px solid var(--ink)}
+  header.top{padding:22px 0 0}
+  .brand{font-family:var(--display);font-weight:700;font-size:22px;color:var(--ink);text-decoration:none}
+  .brand:hover{color:var(--ink)}
+  .intro{padding:34px 0 40px}
+  .tick{display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:0 0 18px;border-radius:50%;background:var(--blue);color:#fff;font-size:26px;font-weight:700;line-height:1}
+  h1{margin:0 0 12px;font-family:var(--display);font-weight:700;font-size:clamp(34px,5.4vw,50px);line-height:1.05;text-wrap:balance}
+  .lede{margin:0 0 26px;font-size:19px;color:var(--ink-2)}
+  .when{margin:0;padding:20px 24px 18px;border-radius:6px;background:var(--ink);color:#fff;line-height:1.35}
+  .when b{display:block;font-family:var(--display);font-size:26px;line-height:1.15}
+  .when .zones{display:block;margin-top:8px}
+  .when .zone{display:block;font-size:17px;font-weight:600}
+  .when .local{display:block;margin-top:8px;font-size:15px;color:var(--on-ink)}
+  .when .count{display:block;margin-top:2px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
   .when .local:empty,.when .count:empty{display:none}
+  main{padding:44px 0 60px}
   .steps{list-style:none;margin:0;padding:0;counter-reset:s}
-  .steps li{counter-increment:s;position:relative;padding:0 0 26px 52px}
+  .steps li{counter-increment:s;position:relative;padding:0 0 28px 54px}
   .steps li:last-child{padding-bottom:0}
-  .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:rgba(255,122,26,.14);color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center}
-  .steps b{display:block;font-size:18px;margin-bottom:4px;padding-top:5px}
-  .steps span{display:block;color:var(--ink-dim);font-size:16px}
-  .cal{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-  .cal a{display:inline-block;background:var(--bg-elev);border:1px solid rgba(255,122,26,.5);color:var(--ink);font-weight:650;font-size:15.5px;padding:12px 16px;border-radius:10px;min-height:46px}
-  .cal a:hover{border-color:var(--accent);color:var(--ink);text-decoration:none;background:#1a1206}
-  .more{margin:34px 0 0;padding-top:24px;border-top:1px solid var(--line);color:var(--ink-dim);font-size:16px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:-3px;font-family:var(--display);font-weight:700;font-size:36px;line-height:1;color:var(--blue)}
+  .steps b{display:block;margin-bottom:4px;font-size:19px}
+  .steps span{display:block;font-size:17px;color:var(--ink-2)}
+  .cal{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .cal a{display:inline-block;min-height:48px;padding:12px 18px;border:2px solid var(--ink);border-radius:4px;background:var(--sheet);color:var(--ink);font-size:16px;font-weight:600;text-decoration:none}
+  .cal a:hover{background:var(--ink);color:#fff}
+  .more{margin:38px 0 0;padding-top:26px;border-top:1px solid var(--rule);font-size:17px;color:var(--ink-2)}
+  /* When the steps are hidden (session live or over), the rule above this block goes too. */
+  #steps[style*="none"] + .more{margin-top:0;padding-top:0;border-top:0}
   .more p{margin:0 0 10px}
-  .more b{color:var(--ink);font-weight:650}
-  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink-dim);font-size:14px}
-  footer a{color:var(--ink-dim);text-decoration:underline}
-  footer a:hover{color:var(--accent)}
+  .more b{color:var(--ink);font-weight:600}
+  footer{padding:28px 0 44px;border-top:1px solid var(--rule);font-size:14px;color:var(--ink-2)}
+  .foot{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:6px}
+  footer a{color:var(--ink-2)}
+  footer a:hover{color:var(--blue-deep)}
   @media(max-width:700px){
-    .wrap{padding:0 16px}
-    main{padding:26px 0 44px}
-    h1{font-size:28px}
-    .lede{font-size:16.5px}
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    header.top{padding:16px 0 0}
+    .brand{font-size:20px}
+    .intro{padding:24px 0 30px}
+    .lede{font-size:17px}
+    .when{padding:18px 18px 16px}
+    .when b{font-size:23px}
+    main{padding:32px 0 46px}
+    .steps li{padding-left:44px}
+    .steps span,.more{font-size:16px}
     .cal a{flex:1 1 100%;text-align:center}
   }
 </style>
 </head>
 <body>
 
+<div class="paper">
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><span aria-hidden="true">👋</span> Hi, I'm Alex</a>
+    <a class="brand" href="/">Hi, I'm Alex</a>
   </div>
 </header>
 
-<main>
+<div class="intro">
   <div class="wrap">
     <div class="tick" aria-hidden="true">✓</div>
     <h1 id="h1">You're in. Your spot is saved.</h1>
@@ -91,11 +119,16 @@
 
     <p class="when">
       <b>Wednesday, December 9, 2026</b>
-      <span class="zones">4:00 PM Pacific (PT) · 7:00 PM Eastern (ET)</span>
+      <span class="zones"><span class="zone">4:00 PM Pacific (PT)</span> <span class="zone">7:00 PM Eastern (ET)</span></span>
       <span class="local" id="when-local"></span>
       <span class="count" id="when-count"></span>
     </p>
+  </div>
+</div>
+</div>
 
+<main>
+  <div class="wrap">
     <ol class="steps" id="steps">
       <li>
         <b>Add it to your calendar</b>
@@ -125,7 +158,8 @@
 
 <footer>
   <div class="wrap">
-    <div>© <span id="yr">2026</span> Hi I'm Alex LLC · Wyoming · <a href="mailto:hiimalexllc@gmail.com">hiimalexllc@gmail.com</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a><br>I work for myself. I am not part of Anthropic.</div>
+    <div class="foot"><span>© <span id="yr">2026</span> Hi I'm Alex LLC</span> <span>Wyoming</span> <a href="mailto:hiimalexllc@gmail.com">hiimalexllc@gmail.com</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a></div>
+    <div>I work for myself. I am not part of Anthropic.</div>
   </div>
 </footer>
 
