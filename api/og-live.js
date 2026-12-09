@@ -28,7 +28,7 @@ export default async function handler() {
       display: 'flex', fontSize: 26, letterSpacing: 3, color: ACCENT, fontWeight: 700,
     }, 'FREE LIVE CASE STUDY AND Q&A'),
     el('div', {
-      display: 'flex', fontSize: 64, fontWeight: 800, lineHeight: 1.12, marginTop: 22,
+      display: 'flex', fontSize: 60, fontWeight: 800, lineHeight: 1.12, marginTop: 22,
       letterSpacing: -1.5,
     }, 'How I saved 30 hours per project with automation and AI tools'),
     el('div', {

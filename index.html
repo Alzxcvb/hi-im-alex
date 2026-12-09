@@ -208,7 +208,7 @@
     <h1>How I saved 30 hours per project with automation and AI tools. <span class="accent">That is 180 hours a year per employee.</span></h1>
     <div class="hero-row">
       <div class="hero-info">
-        <p class="lede">Does your team do the same jobs by hand again and again? At my old construction organization I found where the hours were going and got them back. I'll show you how, live, then take your questions.</p>
+        <p class="lede" id="lede">Does your team do the same jobs by hand again and again? At my old construction organization I found where the hours were going and got them back. I'll show you how, live, then take your questions.</p>
         <p class="when" id="when">
           <b>Wednesday, December 9, 2026</b>
           <span class="zones">4:00 PM Pacific (PT) · 7:00 PM Eastern (ET)</span>
@@ -325,6 +325,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   var whenLocal = $('when-local'), whenCount = $('when-count');
   var regTitle = $('reg-title'), regBtn = $('reg-btn'), regNote = $('reg-note');
   var finalH = $('final-h'), finalP = $('final-p'), finalBtn = $('final-btn');
+  var lede = $('lede');
 
   // The same moment in the visitor's own time zone.
   try {
@@ -397,6 +398,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
       regTitle.textContent = 'Send me the recording';
       regBtn.textContent = 'Send me the recording';
       regNote.textContent = 'The live session is over. Sign up and I will email you the recording.';
+      lede.textContent = 'Does your team do the same jobs by hand again and again? At my old construction organization I found where the hours were going and got them back. The live session is over. Sign up and I will send you the recording.';
       finalH.textContent = 'Missed it live?';
       finalP.textContent = 'Sign up and I will send you the recording.';
       finalBtn.textContent = 'Send me the recording';
