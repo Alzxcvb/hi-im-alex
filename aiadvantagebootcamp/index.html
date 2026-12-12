@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- build aiab-v3 2026-12-12: one on one pieces, an alternative to the AI Advantage Bootcamp. Bootcamp facts read from live.aiadvantage.com/join-the-bootcamp on 2026-12-12. -->
+<title>AI Advantage Bootcamp alternative: one piece at a time</title>
+<meta name="description" content="Pick only the pieces you need. One on one 30 minute video calls, built in your own Claude account. $150 a piece, paid once.">
+<meta name="robots" content="noindex,follow">
+<meta property="og:title" content="AI Advantage Bootcamp alternative: one piece at a time">
+<meta property="og:description" content="Pick only the pieces you need. Each one is a 30 minute one on one video call where we build it together in your own Claude account. $150 a piece, paid once.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hiimalex.ai/aiadvantagebootcamp">
+<link rel="canonical" href="https://www.hiimalex.ai/aiadvantagebootcamp">
+<meta property="og:image" content="https://www.hiimalex.ai/aiadvantagebootcamp/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👋%3C/text%3E%3C/svg%3E">
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "wyicp6lzyo");
+</script>
+<style>
+  /* Same look as the light homepage (2026-12-09): white, navy, one blue, DIN lettering from the
+     visitor's own device, grid paper behind the top. No font host. */
+  :root{
+    --paper:#fafbfd; --sheet:#ffffff; --ink:#0b1b3f; --ink-2:#46526b; --rule:#cfd8e8;
+    --grid:#e9eef6; --grid-major:#dde4f0; --blue:#1558e0; --blue-deep:#0f41ab; --on-ink:#c9d6f2;
+    --tint:#eef3fc;
+    --display:"DIN Alternate","Bahnschrift","Roboto Condensed","Arial Narrow",sans-serif;
+    --body:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    --maxw:1120px; --side:420px; --gap:64px;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  html,body{margin:0;padding:0}
+  body{background:var(--sheet);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+  a:hover{color:var(--blue-deep)}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  h1,h2,h3{font-family:var(--display);font-weight:700;color:var(--ink)}
+  h2{margin:0 0 16px;font-size:34px;line-height:1.1}
+
+  .paper{background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--grid-major) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),
+      linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+    background-position:center top;
+    border-bottom:2px solid var(--ink)}
+  header.top{padding:22px 0 0}
+  .brand{font-family:var(--display);font-weight:700;font-size:22px;color:var(--ink)}
+
+  .hero{padding:30px 0 60px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) var(--side);grid-template-rows:auto 1fr;grid-template-areas:"head card" "foot card";column-gap:var(--gap);align-items:start}
+  .hero-head{grid-area:head}
+  .hero-foot{grid-area:foot}
+  .kicker{margin:0 0 14px;font-size:16px;color:var(--ink-2)}
+  h1{margin:0 0 20px;font-size:clamp(36px,4.7vw,60px);line-height:1.04;text-wrap:balance}
+  h1 .then{display:block;margin-top:16px;font-family:var(--body);font-weight:500;font-size:.44em;line-height:1.3;color:var(--ink)}
+  .notus{margin:0 0 22px;max-width:36em;padding:10px 14px;border-left:4px solid var(--ink);background:var(--sheet);font-size:15.5px;color:var(--ink)}
+  .lede{margin:0 0 24px;max-width:34em;font-size:19px;color:var(--ink-2)}
+  .points{list-style:none;margin:0 0 28px;padding:0;font-size:16.5px}
+  .points li{position:relative;padding:0 0 6px 28px}
+  .points li::before{content:"";position:absolute;left:3px;top:.42em;width:12px;height:7px;border-left:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(-45deg)}
+  .by{display:flex;align-items:center;gap:18px;max-width:34em;padding-top:24px;border-top:2px solid var(--ink)}
+  .by img{flex:0 0 96px;width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--ink);background:var(--sheet)}
+  .by p{margin:0;font-size:16px;color:var(--ink-2)}
+  .by p b{display:block;font-size:17.5px;color:var(--ink)}
+
+  /* the picker card */
+  .card{grid-area:card;background:var(--sheet);border:2px solid var(--ink);border-radius:6px;overflow:hidden;box-shadow:0 22px 44px -28px rgba(11,27,63,.45)}
+  .plate{margin:0;padding:18px 24px 16px;background:var(--ink);color:#fff;line-height:1.35}
+  .plate b{display:block;font-family:var(--display);font-size:26px;line-height:1.15}
+  .plate span{display:block;margin-top:6px;font-size:15px;color:var(--on-ink)}
+  .pick{padding:18px 24px 22px}
+  .pick fieldset{margin:0 0 14px;padding:0;border:0}
+  .pick legend{padding:0;margin:0 0 10px;font-size:15px;font-weight:600}
+  .opt{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:start;gap:0 8px;padding:9px 0;border-top:1px solid var(--rule);font-size:16px;cursor:pointer}
+  .opt:first-of-type{border-top:0}
+  .opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--blue)}
+  .opt .p{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+  .opt small{display:block;font-size:13.5px;color:var(--ink-2)}
+  .total{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 14px;padding-top:12px;border-top:2.5px solid var(--ink);font-size:17px}
+  .total b{font-family:var(--display);font-size:30px;font-variant-numeric:tabular-nums}
+  .btn{display:inline-block;background:var(--blue);color:#fff;font-family:var(--body);font-weight:700;font-size:18px;line-height:1.2;padding:16px 30px;min-height:54px;border:0;border-radius:4px;cursor:pointer;text-align:center;text-decoration:none}
+  .btn:hover{background:var(--blue-deep);color:#fff}
+  .pick .btn{display:block;width:100%}
+  .cta-note{margin:12px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink-2);text-wrap:pretty}
+  .cta-note a{color:var(--ink)}
+
+  .band{padding:64px 0;border-top:1px solid var(--rule)}
+  .band .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);column-gap:48px}
+  .plain{margin:0 0 12px;max-width:40em;font-size:18px;color:var(--ink-2)}
+  .plain:last-child{margin-bottom:0}
+  .plain b{color:var(--ink);font-weight:600}
+
+  .pieces{list-style:none;margin:0;padding:0;max-width:44em;counter-reset:a}
+  .pieces li{counter-increment:a;display:grid;grid-template-columns:46px minmax(0,1fr);padding:0 0 26px}
+  .pieces li:last-child{padding-bottom:0}
+  .pieces li::before{content:counter(a);font-family:var(--display);font-weight:700;font-size:30px;line-height:1;color:var(--blue)}
+  .pieces h3{margin:0 0 6px;font-size:24px;line-height:1.15}
+  .pieces p{margin:0 0 6px;font-size:17.5px;color:var(--ink-2)}
+  .pieces .meta{font-size:15px;color:var(--ink-2)}
+  .pieces .meta b{color:var(--ink)}
+
+  .steps{list-style:none;margin:0;padding:0;max-width:40em;counter-reset:s}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:46px minmax(0,1fr);padding:0 0 18px;font-size:18px;color:var(--ink-2)}
+  .steps li:last-child{padding-bottom:0}
+  .steps li::before{content:counter(s);font-family:var(--display);font-weight:700;font-size:30px;line-height:1;color:var(--blue)}
+  .steps li b{color:var(--ink);font-weight:600}
+  .prep{margin-top:22px;font-size:16.5px}
+
+  .compare{width:100%;max-width:46em;border-collapse:collapse;font-size:16px}
+  .compare caption{text-align:left;margin:0 0 10px;font-size:14.5px;color:var(--ink-2)}
+  .compare th,.compare td{padding:10px 12px;border-top:1px solid var(--rule);text-align:left;vertical-align:top}
+  .compare thead th{border-top:0;border-bottom:2.5px solid var(--ink);font-family:var(--display);font-size:18px;color:var(--ink)}
+  .compare tbody th{font-weight:600;color:var(--ink);width:24%}
+  .compare td{color:var(--ink-2)}
+  .compare td.me{background:var(--tint);color:var(--ink)}
+
+  .fine{margin:0;padding:0 0 0 20px;max-width:44em;font-size:16px;color:var(--ink-2)}
+  .fine li{margin:0 0 8px}
+
+  .final{padding:72px 0;background:var(--ink);color:#fff}
+  .final .wrap{display:grid;grid-template-columns:minmax(0,1fr) var(--side);column-gap:var(--gap);align-items:start}
+  .final h2{margin:0;font-size:clamp(32px,3.7vw,48px);line-height:1.06;color:#fff;text-wrap:balance}
+  .final .plain{color:var(--on-ink)}
+  .final .plain a{color:#fff}
+  .final .btn{margin-top:22px;background:#fff;color:var(--ink)}
+  .final .btn:hover{background:#dfe8fb;color:var(--ink)}
+  .final :focus-visible{outline-color:#fff}
+
+  footer{padding:28px 0 44px;font-size:14px;color:var(--ink-2)}
+  .foot{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:6px}
+  footer a{display:inline-block;padding:8px 0;color:var(--ink-2)}
+  .foot span{padding:8px 0}
+  footer p{margin:4px 0}
+
+  @media(max-width:980px){:root{--side:380px;--gap:40px}}
+  @media(max-width:860px){
+    .hero-grid{display:flex;flex-direction:column}
+    .hero-head{display:contents}
+    .kicker{order:1}
+    .hero-head h1{order:2}
+    .notus{order:3}
+    .card{order:4;width:100%;max-width:520px;margin:0 0 26px}
+    .lede{order:5}
+    .hero-foot{order:6}
+    .band .wrap,.final .wrap{grid-template-columns:minmax(0,1fr);row-gap:18px}
+  }
+  @media(max-width:700px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    header.top{padding:16px 0 0}
+    .brand{font-size:20px}
+    .hero{padding:20px 0 44px}
+    .kicker{font-size:15px;margin-bottom:10px}
+    h1{font-size:35px;margin-bottom:16px}
+    h1 .then{font-size:19px;margin-top:12px}
+    .lede{font-size:17px}
+    .plate{padding:16px 18px 14px}
+    .plate b{font-size:23px}
+    .pick{padding:16px 18px 20px}
+    .by{gap:14px}
+    .by img{flex-basis:72px;width:72px;height:72px}
+    h2{font-size:29px}
+    .plain,.steps li{font-size:17px}
+    .pieces p{font-size:16.5px}
+    .band{padding:44px 0}
+    .final{padding:52px 0}
+    .final .btn{display:block;width:100%}
+    .compare{font-size:15px}
+    .compare th,.compare td{padding:8px 8px}
+  }
+  @media(max-width:360px){
+    h1{font-size:31px}
+    .by{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<div class="paper">
+  <header class="top">
+    <div class="wrap"><span class="brand">Hi, I'm Alex</span></div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-head">
+          <p class="kicker">An alternative to the AI Advantage Bootcamp</p>
+          <h1>Build your own AI helper one piece at a time<span class="then">One on one with me. $150 a piece. Pick only what you need.</span></h1>
+          <p class="notus">This is my own service. I'm not part of AI Advantage, and this is not their bootcamp.</p>
+          <p class="lede">On their sales page, the bootcamp's five workshops come as one package, for $997. Here you pick the pieces you want. We build each one together on a 30 minute video call, in your own Claude account.</p>
+          <p class="lede">Claude is an AI chat assistant, like ChatGPT, made by a company called Anthropic. You can make a free account on Claude's website.</p>
+        </div>
+
+        <div class="card" id="pick">
+          <p class="plate"><b>Pick your pieces</b><span>$150 each. Pay only for what you pick.</span></p>
+          <div class="pick" id="pick-form">
+            <fieldset>
+              <legend>Which pieces do you want?</legend>
+              <label class="opt"><input type="checkbox" name="piece" value="1. Your AI profile"><span>1. Your AI profile</span><span class="p">$150</span></label>
+              <label class="opt"><input type="checkbox" name="piece" value="2. Email and calendar helper"><span>2. Email and calendar helper <small>(Gmail and Google Calendar only)</small></span><span class="p">$150</span></label>
+              <label class="opt"><input type="checkbox" name="piece" value="3. Goal plan"><span>3. Goal plan</span><span class="p">$150</span></label>
+              <label class="opt"><input type="checkbox" name="piece" value="4. A writing shortcut in your voice"><span>4. A writing shortcut in your voice</span><span class="p">$150</span></label>
+              <label class="opt"><input type="checkbox" name="piece" value="5. A task that runs on its own"><span>5. A task that runs on its own <small>(needs a paid Claude plan)</small></span><span class="p">$150</span></label>
+            </fieldset>
+            <p class="total" aria-live="polite"><span id="count">No pieces picked yet</span><b id="sum"></b></p>
+            <a class="btn" id="book" href="https://cal.com/hiimalex/15min">Book a free 15 minute call</a>
+            <p class="cta-note">Nothing to pay yet. <span id="notes-line"></span>On the free call we go over them and set the times. Then I email you one PayPal invoice for your pieces, and you pay it before your first call.</p>
+            <noscript><p class="cta-note">Tell me your picks on the free call.</p></noscript>
+          </div>
+        </div>
+
+        <div class="hero-foot">
+          <ul class="points">
+            <li>One piece or all five. No package.</li>
+            <li>Paid once. No subscription to me.</li>
+            <li>Everything we build stays in your account.</li>
+          </ul>
+          <div class="by">
+            <img src="/alex.jpg" alt="Alex Coffman" width="96" height="96">
+            <p><b>I'm Alex Coffman, an engineer.</b> Licensed Professional Engineer (PE) in electrical engineering, PMP certified by PMI, former principal engineer for the federal government.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="band" id="pieces">
+  <div class="wrap">
+    <h2>What we build</h2>
+    <ol class="pieces">
+      <li><div>
+        <h3>Your AI profile</h3>
+        <p>We write down your goals, your story and how you like your writing to sound, and save it in Claude's settings. Claude then reads it at the start of every new chat.</p>
+        <p class="meta"><b>30 minutes.</b> Closest bootcamp workshop: 1. Mine is smaller, and one on one.</p>
+      </div></li>
+      <li><div>
+        <h3>Email and calendar helper</h3>
+        <p>We connect Claude to your Gmail and Google Calendar and practice the requests you will use most: find an email, draft a reply, see your week, add an event. By default, Claude asks for your OK before it sends, replies to or forwards an email.</p>
+        <p class="meta"><b>30 minutes.</b> Closest bootcamp workshop: 2. Mine is smaller, and one on one.</p>
+      </div></li>
+      <li><div>
+        <h3>Goal plan</h3>
+        <p>Pick one goal. We turn it into a step by step plan and keep it in a Claude project (a saved folder of notes Claude can read), so you can come back each week and ask what is next.</p>
+        <p class="meta"><b>30 minutes.</b> Closest bootcamp workshop: 3. Mine is smaller, and one on one.</p>
+      </div></li>
+      <li><div>
+        <h3>A writing shortcut in your voice</h3>
+        <p>We make a saved shortcut (Claude calls it a skill) that writes first drafts in your voice, like a post or an email, from a few lines you give it.</p>
+        <p class="meta"><b>30 minutes.</b> Closest bootcamp workshop: 4. Mine is smaller, and one on one.</p>
+      </div></li>
+      <li><div>
+        <h3>A task that runs on its own</h3>
+        <p>We set up one task Claude runs by itself on a schedule, like a morning summary of your email and calendar. It needs a paid Claude plan and may need the Claude desktop app, and an email and calendar summary needs piece 2 first. I check all of this on the free call before you pay.</p>
+        <p class="meta"><b>30 minutes.</b> Closest bootcamp workshop: 5. Mine is one scheduled task, not a full agent.</p>
+      </div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div>
+    <ol class="steps">
+      <li><span><b>Free 15 minute call.</b> We go over the pieces you picked and set the times. If you picked piece 5, I check your Claude plan can run it.</span></li>
+      <li><span><b>I email you one PayPal invoice</b> for the pieces you picked. You pay it before your first call.</span></li>
+      <li><span><b>One 30 minute video call per piece.</b> We build it together, live, in your own Claude account.</span></li>
+      <li><span><b>Seven days of email questions</b> after each piece, so you are not stuck on day two.</span></li>
+    </ol>
+    <p class="plain prep"><b>Before your first build call:</b> have your Claude account made and be able to sign in. For pieces 2 and 5, have your Google sign in ready. If your email is a work account, your company may block this, so I check on the free call. For piece 4, bring three things you wrote, like emails or posts.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="compare">
+  <div class="wrap">
+    <h2>Side by side</h2>
+    <div>
+      <table class="compare">
+        <caption>Bootcamp details as their page read on December 12, 2026.</caption>
+        <thead><tr><th scope="col"><span class="vh">Feature</span></th><th scope="col">AI Advantage Bootcamp</th><th scope="col">Here</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Price</th><td>$997, or 3 payments of $380</td><td class="me">$150 a piece. All five is $750.</td></tr>
+          <tr><th scope="row">What you buy</th><td>One package: all five workshops and the bonuses</td><td class="me">Any piece on its own</td></tr>
+          <tr><th scope="row">Format</th><td>Five live workshops, about 90 minutes each, plus replays</td><td class="me">One on one video calls, 30 minutes each</td></tr>
+          <tr><th scope="row">When</th><td>Tuesdays at 10 AM Pacific, January 5 to February 2. Enrollment closes December 17.</td><td class="me">Times we set together</td></tr>
+          <tr><th scope="row">Built in</th><td>ChatGPT (they say it works with other AI tools too)</td><td class="me">Claude</td></tr>
+          <tr><th scope="row">After you buy</th><td>A members club, free for 90 days, then $37 a month unless you cancel</td><td class="me">Nothing of mine renews. Pieces 1 to 4 should work on Claude's free plan. Piece 5 needs a paid Claude plan, billed by Anthropic.</td></tr>
+          <tr><th scope="row">Also included</th><td>Lifetime replays, templates, a members club with live calls, a business specialists bonus, a creative studio bonus, a bonus session, and a refund guarantee</td><td class="me">Seven days of email questions after each piece, and the promise below. No recordings, templates, community or bonus sessions.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="promise">
+  <div class="wrap">
+    <h2>My promise</h2>
+    <div>
+      <p class="plain"><b>By the end of our call, each piece is set up and tested in your Claude account.</b> If it isn't, we book a second call and finish it, at no extra charge.</p>
+      <p class="plain">This is not a course or a community. It's me on a call with you, building the piece you picked.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="fine-print">
+  <div class="wrap">
+    <h2>The fine print</h2>
+    <ul class="fine">
+      <li>These lines are the terms for the pieces on this page, and paying for a piece means you agree to them. Prices are in US dollars, paid by one PayPal invoice before your first call.</li>
+      <li>Email me at <a href="mailto:hiimalexllc@gmail.com">hiimalexllc@gmail.com</a> at least 24 hours before a call to cancel or move it, and you get a full refund of that piece or a new time. Cancel later, or miss it, and that payment is kept.</li>
+      <li>If I have to cancel or move a call, you choose a full refund or a new time.</li>
+      <li>You need your own Claude account, and any Claude plan is billed to you by Anthropic, not me. Pieces 1 to 4 should work on Claude's free plan. Piece 5 needs a paid plan. Anthropic's Pro plan is $20 a month when billed monthly, before tax, as their pricing page read on December 12, 2026.</li>
+      <li>If Claude, Google or your employer blocks a piece on your account, I tell you before you pay, or I refund that piece. If your free Claude plan runs out during a call, we finish on a second call at no extra charge.</li>
+      <li>On a call I can see your screen, which may show your inbox, so close anything private first.</li>
+      <li>Everything we build is yours. AI makes mistakes, so check what it writes before you rely on it.</li>
+      <li>If I fall short, tell me and I'll put it right. My total responsibility for a piece is limited to what you paid for it.</li>
+      <li>My <a href="/terms/">Terms</a> and <a href="/refunds/">Refunds</a> pages cover my other services, not these pieces. My <a href="/privacy/">Privacy</a> page explains how I handle what you share.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Start with one piece</h2>
+    <div>
+      <p class="plain">Tick the piece you want most <a href="#pick">above</a>, book the free 15 minute call, and we take it from there.</p>
+      <a class="btn" id="book2" href="https://cal.com/hiimalex/15min">Book a free 15 minute call</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot"><span>© <span id="yr">2026</span> Hi I'm Alex LLC</span> <span>Wyoming</span> <a href="mailto:hiimalexllc@gmail.com">hiimalexllc@gmail.com</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a></div>
+    <p>I work for myself. I am not part of Anthropic.</p>
+    <p>Not affiliated with, endorsed by, or connected to AI Advantage or its bootcamp. Their details on this page come from their bootcamp sales page on live.aiadvantage.com, as it read on December 12, 2026, and may have changed since.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var form = document.getElementById('pick-form');
+  var boxes = form.querySelectorAll('input[name="piece"]');
+  var count = document.getElementById('count');
+  var sum = document.getElementById('sum');
+  var book = document.getElementById('book');
+  var book2 = document.getElementById('book2');
+  var notesLine = document.getElementById('notes-line');
+  var base = 'https://cal.com/hiimalex/15min';
+  function update(){
+    var picked = [];
+    for (var i = 0; i < boxes.length; i++) { if (boxes[i].checked) picked.push(boxes[i].value); }
+    var n = picked.length;
+    count.textContent = n === 0 ? 'No pieces picked yet' : (n === 1 ? '1 piece' : n + ' pieces');
+    sum.textContent = n === 0 ? '' : '$' + (n * 150).toLocaleString('en-US');
+    var href = n ? base + '?notes=' + encodeURIComponent('Pieces I picked: ' + picked.join(', ')) : base;
+    book.href = href; book2.href = href;
+    notesLine.textContent = n ? 'Your picks go into the booking notes. ' : '';
+  }
+  for (var i = 0; i < boxes.length; i++) boxes[i].addEventListener('change', update);
+  window.addEventListener('pageshow', update);
+  update();
+})();
+</script>
+</body>
+</html>
