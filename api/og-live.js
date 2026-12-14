@@ -2,17 +2,18 @@ import { ImageResponse } from '@vercel/og';
 
 export const config = { runtime: 'edge' };
 
-// 1200x630 share card for the live case study and Q&A (added 2026-12-08).
+// 1200x630 share card for the homepage.
+// Added 2026-12-08 for the Dec 9 live case study. Since 2026-12-13 it shows the
+// free 15 minute call, because the session is over. The file keeps its old name
+// so no new function is added under /api.
 // Same method as card.js: @vercel/og (satori) from plain object element trees.
-// The date and time here must match index.html:
-// Wednesday, December 9, 2026 at 4:00 PM Pacific, 7:00 PM Eastern.
+// The words here must match index.html: free, 15 minutes, one on one, by video.
 
-const BG = '#0b0d10';
-const ELEV = '#12161b';
-const INK = '#f5f6f7';
-const DIM = '#a8b0b8';
-const LINE = '#1f262e';
-const ACCENT = '#ff7a1a';
+const PAPER = '#fafbfd';
+const INK = '#0b1b3f';
+const INK2 = '#46526b';
+const BLUE = '#1558e0';
+const ON_INK = '#c9d6f2';
 
 function el(type, style, children) {
   return { type, props: { style, children } };
@@ -21,32 +22,29 @@ function el(type, style, children) {
 export default async function handler() {
   const tree = el('div', {
     width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
-    backgroundColor: BG, color: INK, padding: '54px 64px',
+    backgroundColor: PAPER, color: INK, padding: '54px 64px',
     fontFamily: 'sans-serif',
   }, [
     el('div', {
-      display: 'flex', fontSize: 26, letterSpacing: 3, color: ACCENT, fontWeight: 700,
-    }, 'FREE LIVE CASE STUDY AND Q&A'),
+      display: 'flex', fontSize: 28, letterSpacing: 3, color: BLUE, fontWeight: 700,
+    }, 'FREE 15 MINUTE CALL'),
     el('div', {
-      display: 'flex', fontSize: 60, fontWeight: 800, lineHeight: 1.12, marginTop: 22,
+      display: 'flex', fontSize: 78, fontWeight: 800, lineHeight: 1.08, marginTop: 22,
       letterSpacing: -1.5,
-    }, 'How I saved 30 hours per project with automation and AI tools'),
+    }, 'Where can AI save you time at work?'),
     el('div', {
-      display: 'flex', fontSize: 44, fontWeight: 800, color: ACCENT, marginTop: 20,
-    }, '180 hours a year per employee'),
-    el('div', {
-      display: 'flex', fontSize: 28, color: DIM, marginTop: 14,
-    }, 'A case study from my old construction organization'),
+      display: 'flex', fontSize: 34, color: INK2, marginTop: 24, lineHeight: 1.3,
+    }, 'Tell me how your work goes. I will tell you where I would use AI and which tools I would start with.'),
     el('div', {
       display: 'flex', marginTop: 'auto', alignItems: 'center', justifyContent: 'space-between',
-      backgroundColor: ELEV, border: `1px solid ${LINE}`, borderLeft: `6px solid ${ACCENT}`,
-      borderRadius: 14, padding: '22px 28px',
+      backgroundColor: INK, borderLeft: `8px solid ${BLUE}`,
+      borderRadius: 10, padding: '22px 28px',
     }, [
       el('div', { display: 'flex', flexDirection: 'column' }, [
-        el('div', { display: 'flex', fontSize: 32, fontWeight: 700 }, 'Wednesday, December 9, 2026'),
-        el('div', { display: 'flex', fontSize: 28, color: DIM, marginTop: 6 }, '4:00 PM Pacific · 7:00 PM Eastern'),
+        el('div', { display: 'flex', fontSize: 32, fontWeight: 700, color: '#ffffff' }, 'Alex Coffman, PE, PMP'),
+        el('div', { display: 'flex', fontSize: 26, color: ON_INK, marginTop: 6 }, 'One on one with an engineer, by video'),
       ]),
-      el('div', { display: 'flex', fontSize: 30, color: ACCENT, fontWeight: 700 }, 'hiimalex.ai'),
+      el('div', { display: 'flex', fontSize: 30, color: '#ffffff', fontWeight: 700 }, 'hiimalex.ai'),
     ]),
   ]);
 

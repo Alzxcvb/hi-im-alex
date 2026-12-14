@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- build live-dec9-v2 2026-12-09: new look, same words. The page that live-dec9-v1 replaced is saved at /archive/2026-12-08/ and still serves at /home -->
+<title>Free live case study and Q&amp;A: how I saved 30 hours per project with automation and AI tools</title>
+<meta name="description" content="Wednesday, December 9, 2026 at 4:00 PM Pacific, 7:00 PM Eastern. A case study from my old construction organization: how I saved 30 hours per project, 180 hours a year per employee, with automation and AI tools. Free. Everyone who signs up gets the recording.">
+<meta property="og:title" content="Free live case study and Q&amp;A: how I saved 30 hours per project with automation and AI tools">
+<meta property="og:description" content="Wednesday, December 9 at 4:00 PM Pacific, 7:00 PM Eastern. A case study from my old construction organization: 180 hours a year saved per employee. Free. Everyone who signs up gets the recording.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hiimalex.ai/">
+<link rel="canonical" href="https://www.hiimalex.ai/">
+<meta property="og:image" content="https://www.hiimalex.ai/api/og-live">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👋%3C/text%3E%3C/svg%3E">
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "wyicp6lzyo");
+</script>
+<style>
+  /* Design plan, 2026-12-09.
+     One idea: the page is an engineer's calculation sheet. Grid paper sits behind the top of
+     the page, and the worked sum (30 x 6 = 180) is the one loud element. Everything else is quiet.
+     Colors follow the LinkedIn banner: white, navy, one blue.
+     Type: DIN, the lettering standard of engineering drawings, taken from the visitor's own
+     device (DIN Alternate on Apple, Bahnschrift on Windows). No font host, nothing new leaves the page.
+     Layout: left aligned, two columns on a wide screen, one column on a phone. */
+  :root{
+    --paper:#fafbfd;
+    --sheet:#ffffff;
+    --ink:#0b1b3f;
+    --ink-2:#46526b;
+    --rule:#cfd8e8;
+    --grid:#e9eef6;
+    --grid-major:#dde4f0;
+    --blue:#1558e0;
+    --blue-deep:#0f41ab;
+    --on-ink:#c9d6f2;
+    --display:"DIN Alternate","Bahnschrift","Roboto Condensed","Arial Narrow",sans-serif;
+    --body:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    --maxw:1120px;
+    --side:420px;
+    --gap:64px;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  html,body{margin:0;padding:0}
+  body{background:var(--sheet);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+  a:hover{color:var(--blue-deep)}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  h1,h2{font-family:var(--display);font-weight:700;color:var(--ink)}
+  h2{margin:0 0 16px;font-size:34px;line-height:1.1}
+
+  /* Sticky bar. The date is fixed in the markup, so the bar is right even with scripts off. */
+  .topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;min-height:46px;padding:9px 32px;background:var(--ink);color:#fff;font-size:15px;text-decoration:none}
+  .topbar:hover{background:#10245a;color:#fff}
+  .tb-long{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tb-short{display:none;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tb-long>span+span,.tb-short>span+span{margin-left:12px;padding-left:14px;border-left:1px solid rgba(255,255,255,.45)}
+  .tb-count{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+  .tb-count:empty{display:none}
+  .tb-cta{font-weight:700;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+  .topbar:focus-visible{outline-color:#fff;outline-offset:-4px}
+
+  /* Grid paper: fine lines every 24px, a heavier line every fifth. */
+  .paper{background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--grid-major) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),
+      linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+    background-position:center top;
+    border-bottom:2px solid var(--ink)}
+
+  header.top{padding:22px 0 0}
+  .brand{font-family:var(--display);font-weight:700;font-size:22px;color:var(--ink);text-decoration:none}
+  .brand:hover{color:var(--ink)}
+
+  /* hero */
+  .hero{padding:30px 0 60px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) var(--side);grid-template-rows:auto 1fr;grid-template-areas:"head card" "foot card";column-gap:var(--gap);align-items:start}
+  .hero-head{grid-area:head}
+  .hero-foot{grid-area:foot}
+  .kicker{margin:0 0 14px;font-size:16px;color:var(--ink-2)}
+  h1{margin:0 0 24px;font-size:clamp(36px,4.7vw,62px);line-height:1.04;text-wrap:balance}
+  h1 .then{display:block;margin-top:16px;font-family:var(--body);font-weight:500;font-size:.44em;line-height:1.3;color:var(--ink)}
+  .lede{margin:0 0 24px;max-width:34em;font-size:19px;color:var(--ink-2)}
+  .points{list-style:none;margin:0 0 28px;padding:0;font-size:16.5px}
+  .points li{position:relative;padding:0 0 6px 28px}
+  .points li::before{content:"";position:absolute;left:3px;top:.42em;width:12px;height:7px;border-left:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(-45deg)}
+  .by{display:flex;align-items:center;gap:18px;max-width:34em;padding-top:24px;border-top:2px solid var(--ink)}
+  .by img{flex:0 0 96px;width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--ink);background:var(--sheet)}
+  .by p{margin:0;font-size:16px;color:var(--ink-2)}
+  .by p b{display:block;font-size:17.5px;color:var(--ink)}
+
+  /* sign up card: the date on a navy plate, the form under it */
+  .card{grid-area:card;background:var(--sheet);border:2px solid var(--ink);border-radius:6px;overflow:hidden;box-shadow:0 22px 44px -28px rgba(11,27,63,.45)}
+  .when{margin:0;padding:20px 24px 18px;background:var(--ink);color:#fff;line-height:1.35}
+  .when b{display:block;font-family:var(--display);font-size:26px;line-height:1.15}
+  .when .zones{display:block;margin-top:8px}
+  .when .zone{display:block;font-size:17px;font-weight:600}
+  .when .local{display:block;margin-top:8px;font-size:15px;color:var(--on-ink)}
+  .when .count{display:block;margin-top:2px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+  .when .local:empty,.when .count:empty{display:none}
+  .reg-form{padding:22px 24px 24px;scroll-margin-top:240px}
+  .reg-form h2{margin:0 0 16px;font-size:25px}
+  .reg-form .field{margin:0 0 14px}
+  .reg-form label{display:block;margin:0 0 5px;font-size:15px;font-weight:600}
+  .reg-form label .opt{font-weight:400;color:var(--ink-2)}
+  .reg-form input[type="text"],.reg-form input[type="email"],.reg-form input[type="tel"]{display:block;width:100%;min-height:50px;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid #7c89a3;border-radius:4px}
+  .reg-form input:focus{outline:3px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+  .btn{display:inline-block;background:var(--blue);color:#fff;font-family:var(--body);font-weight:700;font-size:18px;line-height:1.2;padding:16px 30px;min-height:54px;border:0;border-radius:4px;cursor:pointer;text-align:center;text-decoration:none}
+  .btn:hover{background:var(--blue-deep);color:#fff}
+  .btn[disabled]{opacity:.7;cursor:default}
+  .reg-form .btn{display:block;width:100%;margin-top:4px}
+  .cta-note{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink-2);text-wrap:pretty}
+  .cta-note a{color:var(--ink)}
+  .form-msg{display:none;margin:0 0 16px;padding:12px 14px;border:1.5px solid #b45309;border-radius:4px;background:#fff7e6;font-size:15px}
+  .form-msg.on{display:block}
+  .form-msg a{color:var(--ink)}
+
+  /* the sum: the one loud element, written the way it would be on a calc sheet */
+  .numbers{padding:0 0 68px}
+  .numbers-grid{display:grid;grid-template-columns:minmax(0,1fr) var(--side);column-gap:var(--gap);align-items:start}
+  .sum{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:baseline;max-width:560px;margin-top:4px}
+  .sum .row{display:contents}
+  .sum .op{padding-right:16px;font-family:var(--display);font-weight:700;font-size:clamp(30px,3.4vw,44px);line-height:1;color:var(--blue);text-align:center}
+  .sum .n{padding-right:18px;font-family:var(--display);font-weight:700;font-size:clamp(54px,6.6vw,88px);line-height:1.12;text-align:right;font-variant-numeric:tabular-nums}
+  .sum .what{font-size:16.5px;line-height:1.35;color:var(--ink-2)}
+  .sum .what b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(24px,2.6vw,30px);line-height:1.1;color:var(--ink)}
+  .sum .rule{grid-column:1 / -1;height:0;margin:10px 0 6px;border-top:2.5px solid var(--ink)}
+  .sum .total .n span{display:inline-block;padding-bottom:2px;border-bottom:7px double var(--ink);line-height:1}
+  .weeks{margin:14px 0 16px}
+  .weeks svg{display:block;width:100%;height:auto}
+  .weeks-ends{display:flex;justify-content:space-between;margin-top:6px;font-size:14px;color:var(--ink-2)}
+  .weeks-ends .fill{font-weight:700;color:var(--blue)}
+  .plain{margin:0 0 12px;max-width:40em;font-size:18px;color:var(--ink-2)}
+  .plain:last-child{margin-bottom:0}
+  .plain b{color:var(--ink);font-weight:600}
+
+  /* plain sections: heading in the left margin, text beside it */
+  .band{padding:64px 0;border-top:1px solid var(--rule)}
+  .band:first-of-type{border-top:0}
+  .band .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);column-gap:48px}
+  .agenda{list-style:none;margin:0;padding:0;max-width:40em;counter-reset:a}
+  .agenda li{counter-increment:a;display:grid;grid-template-columns:46px minmax(0,1fr);padding:0 0 18px;font-size:18px;color:var(--ink-2)}
+  .agenda li:last-child{padding-bottom:0}
+  .agenda li::before{content:counter(a);font-family:var(--display);font-weight:700;font-size:30px;line-height:1;color:var(--blue)}
+  .agenda li b{color:var(--ink);font-weight:600}
+
+  .final{padding:72px 0;background:var(--ink);color:#fff}
+  .final .wrap{display:grid;grid-template-columns:minmax(0,1fr) var(--side);column-gap:var(--gap);align-items:start}
+  .final h2{margin:0;font-size:clamp(32px,3.7vw,48px);line-height:1.06;color:#fff;text-wrap:balance}
+  .final .when-line{margin:0 0 10px;font-size:19px;font-weight:600}
+  .final .when-line span{display:block}
+  .final .plain{color:var(--on-ink)}
+  .final .btn{margin-top:22px;background:#fff;color:var(--ink)}
+  .final .btn:hover{background:#dfe8fb;color:var(--ink)}
+  .final :focus-visible{outline-color:#fff}
+  .next{margin:26px 0 0;font-size:15.5px;color:var(--on-ink)}
+
+  footer{padding:28px 0 44px;font-size:14px;color:var(--ink-2)}
+  .foot{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:6px}
+  footer a{display:inline-block;padding:8px 0;color:var(--ink-2)}
+  .foot span{padding:8px 0}
+  footer a:hover{color:var(--blue-deep)}
+
+  /* The long bar text needs about 950 pixels. Below that the short text shows. */
+  @media(max-width:980px){
+    .tb-long{display:none}
+    .tb-short{display:block}
+    :root{--side:380px;--gap:40px}
+  }
+  @media(max-width:860px){
+    /* One column. The card moves up, right under the headline, so the first field
+       shows on the first phone screen. The opening lines, the check marks and my photo follow it. */
+    .hero-grid{display:flex;flex-direction:column}
+    .hero-head{display:contents}
+    .kicker{order:1}
+    .hero-head h1{order:2}
+    .card{order:3;width:100%;max-width:520px;margin:0 0 26px}
+    .lede{order:4}
+    .hero-foot{order:5}
+    .reg-form{scroll-margin-top:275px}
+    .numbers-grid{grid-template-columns:minmax(0,1fr);row-gap:30px}
+    .band .wrap,.final .wrap{grid-template-columns:minmax(0,1fr);row-gap:18px}
+  }
+  @media(max-width:700px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    /* Two short rows on a phone: the date on top, the countdown and the link under it. */
+    .topbar{flex-wrap:wrap;gap:2px 12px;padding:8px 18px;font-size:14px}
+    .tb-short{flex:1 1 100%;white-space:normal;overflow:visible}
+    .tb-short>span+span{margin-left:8px;padding-left:10px}
+    .tb-cta{margin-left:auto}
+    header.top{padding:16px 0 0}
+    .brand{font-size:20px}
+    .hero{padding:20px 0 44px}
+    .kicker{font-size:15px;margin-bottom:10px}
+    h1{font-size:35px;margin-bottom:18px}
+    h1 .then{font-size:19px;margin-top:12px}
+    .lede{font-size:17px}
+    .when{padding:18px 18px 16px}
+    .when b{font-size:23px}
+    .reg-form{padding:18px 18px 20px}
+    .by{gap:14px}
+    .by img{flex-basis:72px;width:72px;height:72px}
+    .numbers{padding-bottom:48px}
+    h2{font-size:29px}
+    .plain,.agenda li{font-size:17px}
+    .band{padding:44px 0}
+    .final{padding:52px 0}
+    .final .btn{display:block;width:100%}
+  }
+  @media(max-width:360px){
+    h1{font-size:31px}
+    .by{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<a class="topbar" id="topbar" href="#register">
+  <span class="tb-long" id="tb-long"><span>Free live case study and Q&amp;A</span> <span>Wednesday, December 9</span> <span>4:00 PM Pacific</span> <span>7:00 PM Eastern</span></span>
+  <span class="tb-short" id="tb-short"><span>Live Wed, Dec 9</span> <span>4 PM PT</span> <span>7 PM ET</span></span>
+  <span class="tb-count" id="tb-count"></span>
+  <span class="tb-cta" id="tb-cta">Save my spot</span>
+</a>
+
+<div class="paper">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Hi, I'm Alex</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-head">
+        <p class="kicker">Free live case study and Q&amp;A for operations and engineering teams</p>
+        <h1>How I saved 30 hours per project with automation and AI tools. <span class="then">That is 180 hours a year per employee.</span></h1>
+        <p class="lede" id="lede">Does your team do the same jobs by hand again and again? At my old construction organization I found where the hours were going and got them back. I'll show you how, live, then take your questions.</p>
+      </div>
+
+      <div class="card">
+        <p class="when" id="when">
+          <b>Wednesday, December 9, 2026</b>
+          <span class="zones"><span class="zone">4:00 PM Pacific (PT)</span> <span class="zone">7:00 PM Eastern (ET)</span></span>
+          <span class="local" id="when-local"></span>
+          <span class="count" id="when-count"></span>
+        </p>
+        <form class="reg-form" id="register" action="/api/subscribe" method="POST" aria-labelledby="reg-title">
+          <h2 id="reg-title">Save my free spot</h2>
+          <p class="form-msg" id="form-msg" role="alert" tabindex="-1"></p>
+          <div class="field">
+            <label for="reg-name">Your name</label>
+            <input id="reg-name" type="text" name="name" autocomplete="name" autocapitalize="words" maxlength="150" pattern=".*\S.*" title="Please type your name" required />
+          </div>
+          <div class="field">
+            <label for="reg-email">Email</label>
+            <input id="reg-email" type="email" name="email_address" autocomplete="email" maxlength="200" required />
+          </div>
+          <div class="field">
+            <label for="reg-phone">Phone <span class="opt">(optional)</span></label>
+            <input id="reg-phone" type="tel" name="phone" autocomplete="tel" maxlength="30" />
+          </div>
+          <input type="hidden" name="src" value="live-dec9" />
+          <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
+            <label>Leave this empty<input type="text" name="hp_field" tabindex="-1" autocomplete="off" /></label>
+          </div>
+          <button class="btn" type="submit" id="reg-btn">Save my free spot</button>
+          <p class="cta-note" id="reg-note">I'll email you the link to join before we start, and the recording after. If you sign up too late to get the link in time, you still get the recording.</p>
+          <p class="cta-note">The session is recorded, and the recording goes to everyone who signs up. By signing up you agree that I can email you about this session, the recording, and my other sessions and work. If you add a phone number, I may call or text you about this session or my work. Reply "stop" to any email and I'll take you off the list. <a href="/privacy/">Privacy</a></p>
+        </form>
+      </div>
+
+      <div class="hero-foot">
+        <ul class="points">
+          <li>Free, live and online</li>
+          <li>Live Q&amp;A: bring your questions</li>
+          <li>Can't make it live? Sign up and I'll send you the recording</li>
+        </ul>
+        <div class="by" id="teacher">
+          <h2 class="vh">Who I am</h2>
+          <img src="/alex.jpg" alt="Alex Coffman" width="96" height="96">
+          <p><b>I'm Alex Coffman, an engineer.</b> Licensed Professional Engineer (PE) in electrical engineering, PMP certified by PMI, former principal engineer for the federal government.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="numbers" id="numbers">
+  <div class="wrap">
+    <h2>The numbers</h2>
+    <div class="numbers-grid">
+      <div class="sum">
+        <div class="row"><span class="op"></span><b class="n">30</b><span class="what"><b>hours</b> saved on each project</span></div>
+        <div class="row"><span class="op"><span aria-hidden="true">×</span><span class="vh">times</span></span><b class="n">6</b><span class="what"><b>projects</b> run by each person in a year</span></div>
+        <div class="rule" aria-hidden="true"></div>
+        <div class="row total"><span class="op"><span aria-hidden="true">=</span><span class="vh">equals</span></span><b class="n"><span>180</span></b><span class="what"><b>hours</b> saved a year per employee</span></div>
+      </div>
+      <div class="sum-notes">
+        <div class="weeks">
+          <svg viewBox="0 0 520 24" width="520" height="24" role="img" aria-label="One year drawn as 52 weeks, with four and a half weeks filled in">
+            <defs>
+              <pattern id="wk" width="10" height="24" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="8" height="22" fill="#fff" stroke="#aab6cc" stroke-width="1"/></pattern>
+              <pattern id="wkf" width="10" height="24" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="8" height="22" fill="#1558e0" stroke="#1558e0" stroke-width="1"/></pattern>
+            </defs>
+            <rect width="520" height="24" fill="url(#wk)"/>
+            <rect width="40" height="24" fill="url(#wkf)"/>
+            <rect x="40.5" y=".5" width="4.5" height="23" fill="#1558e0"/>
+          </svg>
+          <div class="weeks-ends" aria-hidden="true"><span class="fill">4.5 weeks</span><span>52 weeks in a year</span></div>
+        </div>
+        <p class="plain">180 hours is four and a half 40 hour work weeks. That is the time each person got back, every year.</p>
+        <p class="plain">These are my results from my old construction organization. Yours will be different. In the session I'll show you how I got them, so you can judge what would work where you are.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<section class="band" id="cover">
+  <div class="wrap">
+    <h2>What you'll learn</h2>
+    <ol class="agenda">
+      <li><span><b>How to find where your team's hours go.</b> I'll show you how I found the time that was being lost on each project.</span></li>
+      <li><span><b>What I did about it.</b> The automation and AI tools I put to work.</span></li>
+      <li><span><b>What worked.</b> The changes that saved 30 hours per project.</span></li>
+      <li><span><b>What carries over to your work, and what does not.</b> My old job was in construction. Yours may not be.</span></li>
+      <li><span><b>Your turn to ask.</b> Bring the one job your team repeats the most.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="fit">
+  <div class="wrap">
+    <h2>Who it's for</h2>
+    <div>
+      <p class="plain">You run operations, projects, engineering, IT or a plant, and your team does the same steps by hand again and again.</p>
+      <p class="plain">You have heard a lot about what AI could do. This is one real example, with the numbers.</p>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 id="final-h">Come live and ask your own questions.</h2>
+    <div>
+      <p class="when-line"><span>Wednesday, December 9, 2026</span> <span>4:00 PM Pacific</span> <span>7:00 PM Eastern</span></p>
+      <p class="plain" id="final-p">If you can't make it, sign up anyway and I'll send you the recording.</p>
+      <p style="margin:0"><a class="btn" id="final-btn" href="#register">Save my free spot</a></p>
+      <p class="next">Coming next: on Thursday, a session on how to use AI in your business.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot"><span>© <span id="yr">2026</span> Hi I'm Alex LLC</span> <span>Wyoming</span> <a href="mailto:hiimalexllc@gmail.com">hiimalexllc@gmail.com</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a></div>
+    <div>I work for myself. I am not part of Anthropic.</div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// One instant drives everything on this page.
+// Wednesday, December 9, 2026 at 4:00 PM Pacific Standard Time (UTC minus 8)
+// = 7:00 PM Eastern Standard Time = 2026-12-10T00:00:00Z.
+// No session length was given, so the page keeps its "live" state for two hours
+// before it says the session is over. The calendar hold is 60 minutes.
+(function () {
+  var START = Date.UTC(2026, 11, 10, 0, 0, 0);
+  var END = START + 120 * 60 * 1000;
+
+  function $(id) { return document.getElementById(id); }
+  var tbLong = $('tb-long'), tbShort = $('tb-short'), tbCount = $('tb-count'), tbCta = $('tb-cta');
+  var whenLocal = $('when-local'), whenCount = $('when-count');
+  var regTitle = $('reg-title'), regBtn = $('reg-btn'), regNote = $('reg-note');
+  var finalH = $('final-h'), finalP = $('final-p'), finalBtn = $('final-btn');
+  var lede = $('lede');
+
+  // The same moment in the visitor's own time zone.
+  try {
+    var d = new Date(START);
+    // The page is in English, so a browser set to another language gets English words too.
+    var loc = /^en/i.test(navigator.language || '') ? undefined : 'en-US';
+    var local = d.toLocaleDateString(loc, { weekday: 'long', month: 'long', day: 'numeric' }) +
+      ', ' + d.toLocaleTimeString(loc, { hour: 'numeric', minute: '2-digit' });
+    whenLocal.textContent = 'Your local time: ' + local;
+  } catch (e) { /* the fixed Pacific and Eastern times above still show */ }
+
+  // A message when the signup function sent the visitor back.
+  try {
+    var e = new URLSearchParams(location.search).get('e');
+    var msg = $('form-msg');
+    if (e === 'email') {
+      msg.textContent = 'That email did not look right. Please check it and try again.';
+      msg.className = 'form-msg on';
+    } else if (e === 'save') {
+      msg.innerHTML = 'Your sign up was not saved. That is a problem on my side, not yours. Please try again, or email your name to <a href="mailto:hiimalexllc@gmail.com?subject=Sign%20me%20up%20for%20December%209">hiimalexllc@gmail.com</a>.';
+      msg.className = 'form-msg on';
+    }
+    if (e === 'email' || e === 'save') {
+      msg.focus();
+      // Take the message out of the address bar, so a copied link does not show it to others.
+      history.replaceState(null, '', location.pathname + '#register');
+    }
+  } catch (err) {}
+
+  var form = $('register');
+  form.addEventListener('submit', function () {
+    regBtn.disabled = true;
+    regBtn.textContent = 'Saving…';
+    // If the visitor stops the page mid way, the button comes back.
+    setTimeout(function () { regBtn.disabled = false; setState(state, true); }, 15000);
+  });
+  // If the visitor comes back with the back button, the button works again.
+  window.addEventListener('pageshow', function () {
+    regBtn.disabled = false;
+    setState(state, true);
+  });
+
+  var state = '';
+  function setState(next, force) {
+    if (next === state && !force) return;
+    state = next;
+    if (next === 'before') {
+      regTitle.textContent = 'Save my free spot';
+      regBtn.textContent = 'Save my free spot';
+      finalBtn.textContent = 'Save my free spot';
+      tbCta.textContent = 'Save my spot';
+    } else if (next === 'live') {
+      tbLong.textContent = 'The live case study and Q&A is on right now';
+      tbShort.textContent = 'Live right now';
+      tbCount.textContent = '';
+      tbCta.textContent = 'Send me the recording';
+      whenCount.textContent = 'Live right now. Signed up already? Use the link in your email.';
+      regTitle.textContent = 'Send me the recording';
+      regBtn.textContent = 'Send me the recording';
+      regNote.textContent = 'The session is live right now. Sign up and I will email you the recording.';
+      finalH.textContent = 'It is live right now.';
+      finalP.textContent = 'Signed up already? Use the link in your email. If not, sign up and I will send you the recording.';
+      finalBtn.textContent = 'Send me the recording';
+    } else {
+      tbLong.textContent = 'The live case study and Q&A is over. Sign up and I will send you the recording.';
+      tbShort.textContent = 'The live session is over';
+      tbCount.textContent = '';
+      tbCta.textContent = 'Send me the recording';
+      whenCount.textContent = 'The live session is over. Sign up and I will send you the recording.';
+      regTitle.textContent = 'Send me the recording';
+      regBtn.textContent = 'Send me the recording';
+      regNote.textContent = 'The live session is over. Sign up and I will email you the recording.';
+      lede.textContent = 'Does your team do the same jobs by hand again and again? At my old construction organization I found where the hours were going and got them back. The live session is over. Sign up and I will send you the recording.';
+      finalH.textContent = 'Missed it live?';
+      finalP.textContent = 'Sign up and I will send you the recording.';
+      finalBtn.textContent = 'Send me the recording';
+    }
+  }
+
+  function tick() {
+    var now = Date.now();
+    if (now >= END) { setState('after'); return; }
+    if (now >= START) { setState('live'); return; }
+    setState('before');
+    var secs = Math.floor((START - now) / 1000);
+    var dd = Math.floor(secs / 86400); secs -= dd * 86400;
+    var h = Math.floor(secs / 3600); secs -= h * 3600;
+    var m = Math.floor(secs / 60); var s = secs - m * 60;
+    var parts = dd > 0 ? [dd + 'd', h + 'h', m + 'm']
+              : h > 0 ? [h + 'h', m + 'm', s + 's']
+              :         [m + 'm', s + 's'];
+    tbCount.textContent = 'in ' + parts.join(' ');
+    whenCount.textContent = 'Starts in ' + parts.join(' ');
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
