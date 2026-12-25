@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- build call-v1 2026-12-13: the Dec 9 live session is over, so the homepage now offers the free 15 minute call. The Dec 9 page is saved at /archive/2026-12-13/ and the page before that at /archive/2026-12-08/ (still served at /home) -->
+<title>Free 15 minute call: find out where AI can save you time at work</title>
+<meta name="description" content="Book a free 15 minute video call, one on one with Alex Coffman, an engineer. Tell me how your work goes and I'll tell you where I would use AI.">
+<meta property="og:title" content="Free 15 minute call: find out where AI can save you time at work">
+<meta property="og:description" content="Tell me how your work goes, and I'll tell you where I would use AI and which tools I would start with. One on one with an engineer, by video. Free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.hiimalex.ai/">
+<link rel="canonical" href="https://www.hiimalex.ai/">
+<meta property="og:image" content="https://www.hiimalex.ai/api/og-live?v=20261213">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free 15 minute call: where can AI save you time at work?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👋%3C/text%3E%3C/svg%3E">
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "wyicp6lzyo");
+</script>
+<style>
+  /* Design plan, 2026-12-09.
+     (Carried over to the free call page on 2026-12-13.)
+     One idea: the page is an engineer's calculation sheet. Grid paper sits behind the top of
+     the page, and the worked sum (30 x 6 = 180) is the one loud element. Everything else is quiet.
+     Colors follow the LinkedIn banner: white, navy, one blue.
+     Type: DIN, the lettering standard of engineering drawings, taken from the visitor's own
+     device (DIN Alternate on Apple, Bahnschrift on Windows). No font host, nothing new leaves the page.
+     Layout: left aligned, two columns on a wide screen, one column on a phone. */
+  :root{
+    --paper:#fafbfd;
+    --sheet:#ffffff;
+    --ink:#0b1b3f;
+    --ink-2:#46526b;
+    --rule:#cfd8e8;
+    --grid:#e9eef6;
+    --grid-major:#dde4f0;
+    --blue:#1558e0;
+    --blue-deep:#0f41ab;
+    --on-ink:#c9d6f2;
+    --display:"DIN Alternate","Bahnschrift","Roboto Condensed","Arial Narrow",sans-serif;
+    --body:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    --maxw:1120px;
+    --side:420px;
+    --gap:64px;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  html,body{margin:0;padding:0}
+  body{background:var(--sheet);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+  a:hover{color:var(--blue-deep)}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  h1,h2{font-family:var(--display);font-weight:700;color:var(--ink)}
+  h2{margin:0 0 16px;font-size:34px;line-height:1.1}
+
+  /* Sticky bar: one line and the one action, always in reach. */
+  .topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;min-height:46px;padding:9px 32px;background:var(--ink);color:#fff;font-size:15px;text-decoration:none}
+  .topbar:hover{background:#10245a;color:#fff}
+  .tb-long{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tb-short{display:none;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tb-cta{font-weight:700;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+  .topbar:focus-visible{outline-color:#fff;outline-offset:-4px}
+
+  /* Grid paper: fine lines every 24px, a heavier line every fifth. */
+  .paper{background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--grid-major) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),
+      linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+    background-position:center top;
+    border-bottom:2px solid var(--ink)}
+
+  header.top{padding:22px 0 0}
+  .brand{font-family:var(--display);font-weight:700;font-size:22px;color:var(--ink);text-decoration:none}
+  .brand:hover{color:var(--ink)}
+
+  /* hero */
+  .hero{padding:30px 0 60px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) var(--side);grid-template-rows:auto 1fr;grid-template-areas:"head card" "foot card";column-gap:var(--gap);align-items:start}
+  .hero-head{grid-area:head}
+  .hero-foot{grid-area:foot}
+  .kicker{margin:0 0 14px;font-size:16px;color:var(--ink-2)}
+  h1{margin:0 0 24px;font-size:clamp(36px,4.7vw,62px);line-height:1.04;text-wrap:balance}
+  h1 .then{display:block;margin-top:16px;font-family:var(--body);font-weight:500;font-size:.44em;line-height:1.3;color:var(--ink)}
+  .lede{margin:0 0 24px;max-width:34em;font-size:19px;color:var(--ink-2)}
+  .points{list-style:none;margin:0 0 28px;padding:0;font-size:16.5px}
+  .points li{position:relative;padding:0 0 6px 28px}
+  .points li::before{content:"";position:absolute;left:3px;top:.42em;width:12px;height:7px;border-left:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(-45deg)}
+  .by{display:flex;align-items:center;gap:18px;max-width:34em;padding-top:24px;border-top:2px solid var(--ink)}
+  .by img{flex:0 0 96px;width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--ink);background:var(--sheet)}
+  .by p{margin:0;font-size:16px;color:var(--ink-2)}
+  .by p b{display:block;font-size:17.5px;color:var(--ink)}
+
+  /* the call card: what it is on a navy plate, the three steps and the button under it */
+  .card{grid-area:card;background:var(--sheet);border:2px solid var(--ink);border-radius:6px;overflow:hidden;box-shadow:0 22px 44px -28px rgba(11,27,63,.45)}
+  .when{margin:0;padding:20px 24px 18px;background:var(--ink);color:#fff;line-height:1.35}
+  .when b{display:block;font-family:var(--display);font-size:28px;line-height:1.15}
+  .when .zone{display:block;margin-top:6px;font-size:17px;font-weight:600;color:var(--on-ink)}
+  .card-body{padding:22px 24px 24px}
+  .card-body h2{margin:0 0 14px;font-size:25px}
+  .steps{list-style:none;margin:0 0 20px;padding:0;counter-reset:s}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);padding:0 0 12px;font-size:16.5px;line-height:1.45;color:var(--ink-2)}
+  .steps li:last-child{padding-bottom:0}
+  .steps li::before{content:counter(s);font-family:var(--display);font-weight:700;font-size:24px;line-height:1.05;color:var(--blue)}
+  .steps li b{color:var(--ink);font-weight:600}
+  .btn{display:inline-block;background:var(--blue);color:#fff;font-family:var(--body);font-weight:700;font-size:18px;line-height:1.2;padding:16px 30px;min-height:54px;border:0;border-radius:4px;cursor:pointer;text-align:center;text-decoration:none}
+  .btn:hover{background:var(--blue-deep);color:#fff}
+  .card-body .btn{display:block;width:100%}
+  .cta-note{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink-2);text-wrap:pretty}
+  .cta-note a{color:var(--ink)}
+
+  /* the sum: the one loud element, written the way it would be on a calc sheet */
+  .numbers{padding:0 0 68px}
+  .numbers-grid{display:grid;grid-template-columns:minmax(0,1fr) var(--side);column-gap:var(--gap);align-items:start}
+  .sum{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:baseline;max-width:560px;margin-top:4px}
+  .sum .row{display:contents}
+  .sum .op{padding-right:16px;font-family:var(--display);font-weight:700;font-size:clamp(30px,3.4vw,44px);line-height:1;color:var(--blue);text-align:center}
+  .sum .n{padding-right:18px;font-family:var(--display);font-weight:700;font-size:clamp(54px,6.6vw,88px);line-height:1.12;text-align:right;font-variant-numeric:tabular-nums}
+  .sum .what{font-size:16.5px;line-height:1.35;color:var(--ink-2)}
+  .sum .what b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(24px,2.6vw,30px);line-height:1.1;color:var(--ink)}
+  .sum .rule{grid-column:1 / -1;height:0;margin:10px 0 6px;border-top:2.5px solid var(--ink)}
+  .sum .total .n span{display:inline-block;padding-bottom:2px;border-bottom:7px double var(--ink);line-height:1}
+  .weeks{margin:14px 0 16px}
+  .weeks svg{display:block;width:100%;height:auto}
+  .weeks-ends{display:flex;justify-content:space-between;margin-top:6px;font-size:14px;color:var(--ink-2)}
+  .weeks-ends .fill{font-weight:700;color:var(--blue)}
+  .plain{margin:0 0 12px;max-width:40em;font-size:18px;color:var(--ink-2)}
+  .plain:last-child{margin-bottom:0}
+  .plain b{color:var(--ink);font-weight:600}
+
+  /* plain sections: heading in the left margin, text beside it */
+  .band{padding:64px 0;border-top:1px solid var(--rule)}
+  .band:first-of-type{border-top:0}
+  .band .wrap{display:grid;grid-template-columns:260px minmax(0,1fr);column-gap:48px}
+  .quotes{display:grid;gap:26px;max-width:40em}
+  .quotes figure{margin:0;padding:0 0 0 20px;border-left:4px solid var(--blue)}
+  .quotes blockquote{margin:0 0 8px;font-size:18px;color:var(--ink)}
+  .quotes figcaption{font-size:15.5px;color:var(--ink-2)}
+  .quotes figcaption b{color:var(--ink);font-weight:600}
+  .more{margin:22px 0 0;font-size:16px}
+  .qa{margin:0;max-width:40em}
+  .qa dt{margin:0 0 4px;font-family:var(--display);font-weight:700;font-size:22px;line-height:1.2;color:var(--ink)}
+  .qa dd{margin:0 0 22px;font-size:18px;color:var(--ink-2)}
+  .qa dd:last-child{margin-bottom:0}
+
+  .final{padding:72px 0;background:var(--ink);color:#fff}
+  .final .wrap{display:grid;grid-template-columns:minmax(0,1fr) var(--side);column-gap:var(--gap);align-items:start}
+  .final h2{margin:0;font-size:clamp(32px,3.7vw,48px);line-height:1.06;color:#fff;text-wrap:balance}
+  .final .when-line{margin:0 0 10px;font-size:19px;font-weight:600}
+  .final .plain{color:var(--on-ink)}
+  .final .btn{margin-top:22px;background:#fff;color:var(--ink)}
+  .final .btn:hover{background:#dfe8fb;color:var(--ink)}
+  .final :focus-visible{outline-color:#fff}
+
+  footer{padding:28px 0 44px;font-size:14px;color:var(--ink-2)}
+  .foot{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:6px}
+  footer a{display:inline-block;padding:8px 0;color:var(--ink-2)}
+  .foot span{padding:8px 0}
+  footer a:hover{color:var(--blue-deep)}
+
+  /* The long bar text needs about 800 pixels. Below that the short text shows. */
+  @media(max-width:980px){
+    .tb-long{display:none}
+    .tb-short{display:block}
+    :root{--side:380px;--gap:40px}
+  }
+  @media(max-width:860px){
+    /* One column. The opening lines come first, then the card with the button,
+       then the check marks and my photo. */
+    .hero-grid{display:flex;flex-direction:column}
+    .hero-head{display:contents}
+    .kicker{order:1}
+    .hero-head h1{order:2}
+    .lede{order:3}
+    .card{order:4;width:100%;max-width:520px;margin:4px 0 30px}
+    .hero-foot{order:5}
+    .numbers-grid{grid-template-columns:minmax(0,1fr);row-gap:30px}
+    .band .wrap,.final .wrap{grid-template-columns:minmax(0,1fr);row-gap:18px}
+  }
+  @media(max-width:700px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    .topbar{gap:12px;padding:8px 18px;font-size:14px}
+    header.top{padding:16px 0 0}
+    .brand{font-size:20px}
+    .hero{padding:20px 0 44px}
+    .kicker{font-size:15px;margin-bottom:10px}
+    h1{font-size:35px;margin-bottom:18px}
+    h1 .then{font-size:19px;margin-top:12px}
+    .lede{font-size:17px}
+    .when{padding:18px 18px 16px}
+    .when b{font-size:25px}
+    .card-body{padding:18px 18px 20px}
+    .by{gap:14px}
+    .by img{flex-basis:72px;width:72px;height:72px}
+    .numbers{padding-bottom:48px}
+    h2{font-size:29px}
+    .plain,.qa dd,.quotes blockquote{font-size:17px}
+    .qa dt{font-size:20px}
+    .band{padding:44px 0}
+    .final{padding:52px 0}
+    .final .btn{display:block;width:100%}
+  }
+  @media(max-width:360px){
+    h1{font-size:31px}
+    .by{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<a class="topbar" id="topbar" href="/call">
+  <span class="tb-long">Free 15 minute call: find out where AI can save you time at work</span>
+  <span class="tb-short">Free 15 minute call with Alex</span>
+  <span class="tb-cta">Book a time</span>
+</a>
+
+<div class="paper">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Hi, I'm Alex</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-head">
+        <p class="kicker">Free 15 minute call, one on one with an engineer</p>
+        <h1>Where can AI save you time at work? <span class="then">Book a free 15 minute call and get my recommendations.</span></h1>
+        <p class="lede">Tell me how your work goes and which jobs eat your time. I'll tell you where I would use AI, which tools I would start with, and what I would leave alone.</p>
+      </div>
+
+      <div class="card" id="book">
+        <p class="when">
+          <b>Free 15 minute call</b>
+          <span class="zone">One on one with me, by video</span>
+        </p>
+        <div class="card-body">
+          <h2>How the call goes</h2>
+          <ol class="steps">
+            <li><span><b>You talk first.</b> Tell me how your work goes and which jobs you do again and again.</span></li>
+            <li><span><b>I point to the spots.</b> Where I would use AI in that work, and where I would not.</span></li>
+            <li><span><b>You leave with my recommendations.</b> What to start with and which tools to use.</span></li>
+          </ol>
+          <a class="btn" href="/call">Book my free 15 minute call</a>
+          <p class="cta-note">You pick the time on my booking page, which runs on Cal.com. It is free and no card is needed. Please join on time: if you haven't joined 5 minutes after the start and didn't cancel before it, it counts as a no show (<a href="/terms/#noshow">the rules</a>). <a href="/privacy/">Privacy</a></p>
+        </div>
+      </div>
+
+      <div class="hero-foot">
+        <ul class="points">
+          <li>Free, 15 minutes, by video call</li>
+          <li>You don't need to be technical</li>
+          <li>Bring one job you or your team do again and again</li>
+        </ul>
+        <div class="by" id="teacher">
+          <h2 class="vh">Who I am</h2>
+          <img src="/alex.jpg" alt="Alex Coffman" width="96" height="96">
+          <p><b>I'm Alex Coffman, an engineer.</b> Licensed Professional Engineer (PE) in electrical engineering, PMP certified by PMI, former principal engineer for the federal government.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="numbers" id="numbers">
+  <div class="wrap">
+    <h2>What I did at my old job</h2>
+    <div class="numbers-grid">
+      <div class="sum">
+        <div class="row"><span class="op"></span><b class="n">30</b><span class="what"><b>hours</b> saved on each project</span></div>
+        <div class="row"><span class="op"><span aria-hidden="true">×</span><span class="vh">times</span></span><b class="n">6</b><span class="what"><b>projects</b> run by each person in a year</span></div>
+        <div class="rule" aria-hidden="true"></div>
+        <div class="row total"><span class="op"><span aria-hidden="true">=</span><span class="vh">equals</span></span><b class="n"><span>180</span></b><span class="what"><b>hours</b> saved a year per employee</span></div>
+      </div>
+      <div class="sum-notes">
+        <div class="weeks">
+          <svg viewBox="0 0 520 24" width="520" height="24" role="img" aria-label="One year drawn as 52 weeks, with four and a half weeks filled in">
+            <defs>
+              <pattern id="wk" width="10" height="24" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="8" height="22" fill="#fff" stroke="#aab6cc" stroke-width="1"/></pattern>
+              <pattern id="wkf" width="10" height="24" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="8" height="22" fill="#1558e0" stroke="#1558e0" stroke-width="1"/></pattern>
+            </defs>
+            <rect width="520" height="24" fill="url(#wk)"/>
+            <rect width="40" height="24" fill="url(#wkf)"/>
+            <rect x="40.5" y=".5" width="4.5" height="23" fill="#1558e0"/>
+          </svg>
+          <div class="weeks-ends" aria-hidden="true"><span class="fill">4.5 weeks</span><span>52 weeks in a year</span></div>
+        </div>
+        <p class="plain">At my old construction organization I found where the hours were going and got them back with automation and AI tools.</p>
+        <p class="plain">180 hours is four and a half 40 hour work weeks. That is the time each person got back, every year.</p>
+        <p class="plain">These are my results from my old job. Yours will be different. On the call I'll tell you what I would try first in your work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<section class="band" id="fit">
+  <div class="wrap">
+    <h2>Who it's for</h2>
+    <div>
+      <p class="plain">You own a business, run a team or work for yourself. You keep hearing what AI can do, and you want to know what it can do in your own work.</p>
+      <p class="plain">You don't need to know anything about AI. If you already use it a little, bring what you have tried and I'll tell you what I would do next.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="proof">
+  <div class="wrap">
+    <h2>What people I've worked with say</h2>
+    <div>
+      <div class="quotes">
+        <figure>
+          <blockquote>“… Today, two months later, AI is the foundation of my business operations and has fundamentally changed how I work … I would highly recommend his services.”</blockquote>
+          <figcaption><b>Brandon Rall, Founder at Novellus.</b> LinkedIn, July 7, 2026.</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“… I sat down with him for a 1:1 Claude coaching session. He taught me how to use agents to manage repetitive research projects necessary for outreach with my company …”</blockquote>
+          <figcaption><b>Bailey Lammon, author and travel advisor.</b> LinkedIn, July 9, 2026.</figcaption>
+        </figure>
+      </div>
+      <p class="more">Both are LinkedIn recommendations from people I worked with one on one. “…” marks words I cut. <a href="https://www.linkedin.com/in/alexdcoffman/details/recommendations/" target="_blank" rel="noopener">Read them in full on LinkedIn</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="questions">
+  <div class="wrap">
+    <h2>Fair questions</h2>
+    <dl class="qa">
+      <dt>What does it cost?</dt>
+      <dd>Nothing. The call is free and no card is needed.</dd>
+      <dt>What should I bring?</dt>
+      <dd>One job that you or your team do again and again. 15 minutes goes fast, so pick the one that eats the most time.</dd>
+      <dt>Will you try to sell me something?</dt>
+      <dd>The call is for your questions and my recommendations. I do paid work too. If I think it would help you, I'll say so at the end. What you do next is up to you.</dd>
+      <dt>What if I can't make it?</dt>
+      <dd>Cancel or move your time with the link in your confirmation email, any time before the call starts. That is never a no show. If you haven't joined 5 minutes after the start and didn't cancel or move it before the start, it counts as a no show. After a no show you can't book free calls with me again, and every paid booking with me costs $100 more. <a href="/terms/#noshow">Read the no show rules</a></dd>
+    </dl>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Find out where AI fits in your work.</h2>
+    <div>
+      <p class="when-line">Free. 15 minutes. One on one with an engineer, by video.</p>
+      <p class="plain">Bring one job you or your team do again and again, and leave with my recommendations.</p>
+      <p style="margin:0"><a class="btn" href="/call">Book my free 15 minute call</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot"><span>© <span id="yr">2026</span> Hi I'm Alex LLC</span> <span>Wyoming</span> <a href="mailto:hiimalexllc@gmail.com">hiimalexllc@gmail.com</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a></div>
+    <div>I work for myself. I am not part of Anthropic.</div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
